@@ -12,86 +12,284 @@
   }
 }
 
-/* Native scroll-driven stacking: each new card covers the preceding body,
-   but its offset tab leaves earlier tabs visible. No wheel interception. */
-.home-page .program-stack {
-  --tab-height: 48px;
-  --panel-height: clamp(330px, 55svh, 540px);
-  --stack-height: calc(var(--panel-height) + var(--tab-height));
-  position: relative;
-  isolation: isolate;
-  max-width: 1100px;
-  margin: auto;
-  text-align: left;
+.wordbar {
+    width: 100%;
+    overflow: hidden;
+    display: block;
+    white-space: nowrap;
 }
-.home-page .program-layer {
-  position: sticky;
-  top: max(16px, calc((100svh - var(--stack-height)) / 2));
-  z-index: calc(2 + var(--index));
-  margin-bottom: 5vh;
-}
-.home-page .program-layer:last-child { margin-bottom: 0; }
-.home-page .program-stack::after { content: ''; display: block; height: 16vh; }
-.home-page .program-layer-tab {
-  display: flex;
-  align-items: center;
-  width: 25%;
-  height: var(--tab-height);
-  margin-left: calc(var(--index) * 25%);
-  padding: 0 22px;
-  border-radius: 22px 30px 0 0;
-  clip-path: polygon(0 0, 86% 0, 100% 100%, 0 100%);
-  background: var(--panel-color);
-  color: var(--panel-ink);
-  font-size: clamp(11px, 1.05vw, 16px);
-  font-weight: 600;
-  white-space: nowrap;
-}
-.home-page .program-layer .program-card {
-  height: var(--panel-height);
-  min-height: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
-  align-items: center;
-  gap: clamp(18px, 2vw, 30px);
-  padding: clamp(22px, 2.5vw, 36px);
-  background: var(--panel-color);
-  color: var(--panel-ink);
-  border-radius: 0 22px 22px 22px;
-}
-.home-page .program-layer .program-card h2 {
-  font-size: clamp(28px, min(3.5vw, 6svh), 53px);
-  margin: 0 0 16px;
-}
-.home-page .program-layer .program-card p {
-  font-size: clamp(13px, min(1.3vw, 2.4svh), 18px);
-  margin-bottom: 20px;
-}
-.home-page .program-layer .program-card img {
-  min-width: 0;
-  width: 100%;
-  height: 100%;
-  max-height: calc(var(--panel-height) - 2 * clamp(22px, 2.5vw, 36px));
-  object-fit: cover;
-  border-radius: 14px;
-}
-.home-page .program-layer .program-card .program-art { object-fit: contain; background: #ffffffd9; }
-.home-page .program-layer .btn { color: #080808; }
-.home-page .program-stack .brain { z-index: 1; }
 
-/* On touch-sized screens, use readable cards without pinning tall content. */
-@media (max-width: 760px), (max-height: 540px) {
-  .home-page .program-layer { position: relative; top: auto; margin-bottom: 28px; }
-  .home-page .program-stack::after { height: 0; }
-  .home-page .program-layer-tab { margin-left: 0; width: max-content; min-width: 46%; padding-right: 38px; }
-  .home-page .program-layer .program-card { height: auto; grid-template-columns: 1fr; }
-  .home-page .program-layer .program-card img { height: auto; max-height: 340px; aspect-ratio: 1.35; }
-  .home-page .program-layer .program-card h2 { font-size: clamp(28px, 6vw, 42px); }
-  .home-page .program-layer .program-card p { font-size: 14px; }
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeMove 20s linear infinite;
+    will-change: transform;
 }
+
+.marquee-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-shrink: 0;
+    min-width: 100vw;
+    gap: 40px;
+    padding-right: 40px;
+    box-sizing: border-box;
+}
+
+.marquee-x {
+    font-weight: 700;
+}
+
+@keyframes marqueeMove {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .home-page mark, .home-page mark:hover { transition: none; transform: rotate(-3deg); box-shadow: 0 2px 0 #fff6; }
-  .home-page .program-layer { position: relative; top: auto; margin-bottom: 28px; }
-  .home-page .program-stack::after { height: 0; }
-  .home-page .program-layer-tab { margin-left: 0; min-width: max-content; padding-right: 38px; }
+    .marquee-track {
+        animation: none;
+    }
+}
+
+
+/* ================================
+   PROGRAMS SCROLL ANIMATION
+================================ */
+
+.home-page .programs-scroll {
+    position: relative;
+    width: 100%;
+    height: 400vh;
+    height: 400svh;
+}
+
+.home-page .programs-sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    display: grid;
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Horizontal movement only */
+
+.home-page .programs-scroll .folder-track {
+    overflow-x: hidden;
+    scrollbar-width: none;
+}
+
+.home-page .programs-scroll .folder-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* Arrow controls */
+
+.home-page .step-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+/* Responsive */
+
+@media (max-width: 767px), (max-height: 650px) {
+
+    .home-page .programs-scroll {
+        height: auto;
+    }
+
+    .home-page .programs-sticky {
+        position: relative;
+        height: auto;
+        display: block;
+    }
+}
+
+/* =====================================
+   ABOUT PAGE - VISION & MISSION
+===================================== */
+
+.vision-mission {
+    overflow: clip;
+}
+
+/* Initial hidden state */
+
+.vm-vision-copy h2,
+.vm-vision-copy p,
+.vm-vision-image,
+.vm-mission-copy h2,
+.vm-mission-copy p,
+.vm-mission-image {
+    opacity: 0;
+    transition:
+        opacity 0.75s ease,
+        translate 0.85s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* =====================================
+   OUR VISION
+===================================== */
+
+/* Heading from left */
+
+.vm-vision-copy h2 {
+    translate: -70px 0;
+}
+
+/* Description from bottom */
+
+.vm-vision-copy p {
+    translate: 0 30px;
+}
+
+/* Thinker from right */
+
+.vm-vision-image {
+    translate: 90px 0;
+}
+
+/* Heading reveal */
+
+.vision-visible .vm-vision-copy h2 {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0s;
+}
+
+/* Description reveal */
+
+.vision-visible .vm-vision-copy p {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0.2s;
+}
+
+/* Thinker reveal */
+
+.vision-visible .vm-vision-image {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0.4s;
+}
+
+/* =====================================
+   OUR MISSION
+===================================== */
+
+/* Thinker from left */
+
+.vm-mission-image {
+    translate: -90px 0;
+}
+
+/* Heading from right */
+
+.vm-mission-copy h2 {
+    translate: 70px 0;
+}
+
+/* Description from bottom */
+
+.vm-mission-copy p {
+    translate: 0 30px;
+}
+
+/* Thinker reveal */
+
+.mission-visible .vm-mission-image {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0s;
+}
+
+/* Heading reveal */
+
+.mission-visible .vm-mission-copy h2 {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0.25s;
+}
+
+/* Description reveal */
+
+.mission-visible .vm-mission-copy p {
+    opacity: 1;
+    translate: 0 0;
+    transition-delay: 0.45s;
+}
+
+/* =====================================
+   MOBILE ANIMATION
+===================================== */
+
+@media (max-width: 767px) {
+
+    .vm-vision-copy h2,
+    .vm-mission-copy h2,
+    .vm-vision-image,
+    .vm-mission-image {
+        translate: 0 35px;
+    }
+
+    .vision-visible .vm-vision-copy h2,
+    .vision-visible .vm-vision-image,
+    .mission-visible .vm-mission-copy h2,
+    .mission-visible .vm-mission-image {
+        translate: 0 0;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .vision-mission .vm-copy h2,
+    .vision-mission .vm-copy p,
+    .vision-mission .vm-image {
+        opacity: 1;
+        translate: 0 0;
+        transition: none;
+    }
+}
+
+/* =====================================
+   VISION REVERSE ANIMATION
+===================================== */
+
+.vision-mission:not(.vision-visible) .vm-vision-image {
+    transition-delay: 0s;
+}
+
+.vision-mission:not(.vision-visible) .vm-vision-copy p {
+    transition-delay: 0.2s;
+}
+
+.vision-mission:not(.vision-visible) .vm-vision-copy h2 {
+    transition-delay: 0.4s;
+}
+
+
+/* =====================================
+   MISSION REVERSE ANIMATION
+===================================== */
+
+.vision-mission:not(.mission-visible) .vm-mission-copy p {
+    transition-delay: 0s;
+}
+
+.vision-mission:not(.mission-visible) .vm-mission-copy h2 {
+    transition-delay: 0.2s;
+}
+
+.vision-mission:not(.mission-visible) .vm-mission-image {
+    transition-delay: 0.4s;
 }

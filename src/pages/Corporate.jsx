@@ -1,13 +1,58 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { ActionButton, Wordbar } from '../components/Shared.jsx';
+import { ClosingPanel, FormatCards, SectionLink } from '../components/ProgrammeSections.jsx';
 import FourWays from '../components/FourWays.jsx';
+import WorkplaceCarousel from '../components/WorkplaceCarousel.jsx';
+
+const formats = [
+  {
+    duration: '60 minutes',
+    title: 'The Introduction',
+    description: 'An interactive keynote on finding the interesting idea inside an ordinary workplace message.',
+    audience: 'Conferences, offsites, town halls and learning weeks.',
+  },
+  {
+    duration: 'Half day',
+    title: 'The Workshop',
+    description: 'Find the angle, frame the idea and practise making a real workplace message clearer and more memorable.',
+    audience: 'Teams working on updates, pitches or stakeholder presentations.',
+  },
+  {
+    duration: 'Full day',
+    title: 'The Masterclass',
+    description: 'Build and deliver a business message using perspective, storytelling, timing and audience awareness.',
+    audience: 'Teams ready to rehearse and get feedback on a real communication challenge.',
+  },
+  {
+    duration: 'Six sessions',
+    title: 'Executive Communication Lab',
+    description: 'One-to-one coaching to structure, rehearse and refine an important leadership speech or presentation.',
+    audience: 'Executives and leaders preparing for a high-stakes audience.',
+  },
+].map(format => ({ ...format, action: 'Corporate enquiry: ' + format.title, label: 'Enquire about this format' }));
 
 export default function Corporate() {
- return (<main>
-<section className="hero hero-inner dots"><div className="hero-copy"><h1>Why Punchline<br /><mark>exists.</mark></h1><p>Punchline uses the craft of comedy to help people communicate, think and connect better. From workplace teams and college students to aspiring performers and live audiences, we make learning</p><ActionButton type="button" className="btn" action="Enquire now">Enquire now</ActionButton><ActionButton type="button" className="btn" action="Download PDF">Download PDF</ActionButton></div><div className="hero-visual"><img src={import.meta.env.BASE_URL + "assets/images/about-hero.webp"} alt="Trainer leading a conversation with a team" className="" /></div></section>
-<Wordbar />
-<section className="corporate-ideas grid-paper"><h2>Corporate <mark>idea’s</mark></h2><div className="ideas-grid"><ActionButton className="video-placeholder" aria-label="Play corporate video" action="Video"><span className="play" aria-hidden="true">▶</span></ActionButton><div className="ideas-copy"><h3>Your team has ideas.<br />Are those ideas landing?</h3><p>Punchline uses the craft of comedy to help people communicate, think and connect better. From workplace teams and college students to aspiring performers and live audiences, we make learning more engaging and memorable.</p></div></div></section>
-<FourWays />
-</main>);
+  return (
+    <main>
+      <section className="hero hero-inner dots">
+        <div className="hero-copy">
+          <span className="eyebrow">PUNCHLINE UNLOCKED</span>
+          <h1>Make your message <mark>land.</mark></h1>
+          <p>Comedy-led communication training for workplace teams and leaders. Learn how to make presentations, updates and everyday conversations clearer, more engaging and easier to remember.</p>
+          <div className="detail-actions">
+            <ActionButton className="btn" action="Corporate enquiry">Enquire now</ActionButton>
+            <SectionLink id="workshop-formats">Explore formats</SectionLink>
+          </div>
+        </div>
+        <div className="hero-visual">
+          <img src={import.meta.env.BASE_URL + 'assets/images/about-hero.webp'} alt="Illustration of a trainer leading a team conversation" />
+        </div>
+      </section>
+      <Wordbar />
+      <WorkplaceCarousel />
+      <FourWays />
+      <FormatCards id="workshop-formats" title="Choose your" highlight="workshop format" formats={formats} />
+      <ClosingPanel lead="Bring us your next" highlight="communication challenge." description="Tell us who’s in the room and what you want them to do differently. We’ll help you choose a format that fits." action="Corporate enquiry" label="Enquire about a workshop" />
+    </main>
+  );
 }

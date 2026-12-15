@@ -1,3 +1,42 @@
-import React,{useState} from 'react';
-const years=[[2000,'#000','#fff','11deg'],[2002,'#ffdf8a','#550887','-12deg'],[2005,'#afe6fa','#000','7deg'],[2009,'#feb60b','#fff','7deg'],[2015,'#550887','#fff','-5deg'],[2020,'#b0b3b5','#fff','-2deg'],[2022,'#afe6fa','#fff','-8deg'],[2026,'#feb60b','#fff','-7deg']];
-export default function Journey(){const [selected,setSelected]=useState(2000);const [clicked,setClicked]=useState(false);function choose(year){setSelected(year);setClicked(true)}return <section className="journey grid-paper"><h2>My <mark>journey</mark> around<br/>Punchline</h2><article className="journey-card" id="journey-panel" role="tabpanel" aria-labelledby={'year-'+selected}><img src={import.meta.env.BASE_URL + "assets/images/founder.webp"} alt="Founder portrait"/><div className="journey-copy"><p>Punchline uses the craft of comedy to help people communicate, think and connect better. From workplace teams and college students to aspiring performers and live audiences, we make learning more engaging and memorable.</p>{clicked&&<small>{selected} — Milestone details to be supplied.</small>}</div></article><div className="timeline" role="tablist" aria-label="Journey years">{years.map(([year,color,text,tilt],i)=><button key={year} id={'year-'+year} className="year" role="tab" aria-controls="journey-panel" aria-selected={selected===year} tabIndex={selected===year?0:-1} style={{'--year-color':color,'--year-text':text,'--year-tilt':tilt}} onClick={()=>choose(year)} onKeyDown={e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const j=e.key==='Home'?0:e.key==='End'?years.length-1:(i+(e.key==='ArrowRight'?1:-1)+years.length)%years.length;choose(years[j][0]);document.getElementById('year-'+years[j][0]).focus()}}}>{year}</button>)}</div></section>}
+import React, { useState } from 'react';
+
+const milestones = [
+  ['Business', 'Praveen studied at BITS Pilani, earned an MBA and worked in corporate marketing before moving into comedy.', '#000', '#fff', '8deg'],
+  ['Stand-up', 'He went on to help pioneer Tamil stand-up, building his act around everyday observations and clean, family-friendly comedy.', '#ffe19a', '#550887', '-6deg'],
+  ['Specials', 'His solo specials include Family Man and Family Man Returns. He also appeared as a judge on Comicstaan.', '#afe6fa', '#080808', '7deg'],
+  ['Punchline', 'He now brings techniques from comedy into practical training for people who want to communicate more clearly and confidently.', '#feb60b', '#080808', '-5deg'],
+];
+
+export default function Journey() {
+  const [selected, setSelected] = useState(0);
+
+  function moveBetweenTabs(event, index) {
+    const directions = { ArrowLeft: -1, ArrowRight: 1, Home: -index, End: milestones.length - 1 - index };
+    const step = directions[event.key];
+    if (step === undefined) return;
+    event.preventDefault();
+    const next = (index + step + milestones.length) % milestones.length;
+    setSelected(next);
+    document.getElementById('journey-tab-' + next).focus();
+  }
+
+  return (
+    <section className="journey grid-paper">
+      <h2>Praveen’s <mark>journey</mark><br />to Punchline</h2>
+      <article className="journey-card" id="journey-panel" role="tabpanel" aria-labelledby={'journey-tab-' + selected}>
+        <img src={import.meta.env.BASE_URL + 'assets/images/founder.webp'} alt="" loading="lazy" />
+        <div className="journey-copy"><p>{milestones[selected][1]}</p></div>
+      </article>
+      <div className="timeline journey-stages" role="tablist" aria-label="Praveen’s career milestones">
+        {milestones.map(([label, , colour, ink, rotation], index) => (
+          <button type="button" key={label} id={'journey-tab-' + index} className="year" role="tab"
+            aria-controls="journey-panel" aria-selected={selected === index} tabIndex={selected === index ? 0 : -1}
+            style={{ '--year-color': colour, '--year-text': ink, '--year-tilt': rotation }}
+            onClick={() => setSelected(index)} onKeyDown={event => moveBetweenTabs(event, index)}>
+            {label}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
