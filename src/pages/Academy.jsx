@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Wordbar } from '../components/Shared.jsx';
 import { ClosingPanel, FormatCards, SectionLink } from '../components/ProgrammeSections.jsx';
@@ -21,13 +21,30 @@ const formats = [
 ];
 
 const steps = [
-  ['Discover', 'Find your comic perspective and notice what makes your everyday experiences funny.'],
-  ['Create', 'Use stand-up techniques to develop your own material.'],
-  ['Practise', 'Rehearse your material and refine it with feedback.'],
-  ['Perform', 'Step on stage and perform for a live audience in the two-day masterclass.'],
+    {
+        title: 'Discover',
+        description: 'Find your comic perspective and notice what makes your everyday experiences funny.',
+        image: 'notice.webp',
+    },
+    {
+        title: 'Create',
+        description: 'Use stand-up techniques to develop your own material.',
+        image: 'thinker.webp',
+    },
+    {
+        title: 'Practise',
+        description: 'Rehearse your material and refine it with feedback.',
+        image: 'paper-plane.webp',
+    },
+    {
+        title: 'Perform',
+        description: 'Step on stage and perform for a live audience in the two-day masterclass.',
+        image: 'trainer.webp',
+    },
 ];
 
 export default function Academy() {
+  const [active, setActive] = useState(null);
   return (
     <main>
       <section className="hero hero-inner dots">
@@ -46,14 +63,57 @@ export default function Academy() {
       </section>
       <Wordbar />
       <FormatCards id="academy-programmes" title="Choose your" highlight="programme" formats={formats} />
-      <section className="detail-section purple-dots">
-        <h2>The journey to the <mark>stage.</mark></h2>
-        <ol className="academy-steps">
-          {steps.map(([title, description]) => (
-            <li key={title}><h3 className="display">{title}</h3><p>{description}</p></li>
-          ))}
-        </ol>
-      </section>
+      <section className="four-ways purple-dots">
+
+    <h2>
+        The journey to the <mark>stage.</mark>
+    </h2>
+
+    <div className="ways-grid">
+
+        {steps.map((item, index) => (
+
+            <button
+                type="button"
+                key={item.title}
+                className={
+                    'way' + (active === index ? ' is-open' : '')
+                }
+                aria-expanded={active === index}
+                onClick={() =>
+                    setActive(previous =>
+                        previous === index ? null : index
+                    )
+                }
+            >
+
+                <img
+                    src={
+                        import.meta.env.BASE_URL +
+                        'assets/images/' +
+                        item.image
+                    }
+                    alt=""
+                    loading="lazy"
+                />
+
+                <span className="way-content">
+
+                    <strong>{item.title}</strong>
+
+                    <span className="way-description">
+                        {item.description}
+                    </span>
+
+                </span>
+
+            </button>
+
+        ))}
+
+    </div>
+
+</section>
       <section className="detail-section grid-paper">
         <h2>Who can <mark>join?</mark></h2>
         <div className="academy-audience">

@@ -8,3 +8,42 @@
 [hidden]{display:none!important}.journey-copy small{display:block;margin-top:12px;color:#6b427a}.way-content .way-description{font-weight:500}.hero-inner .hero-copy{padding-right:10px}
 @media(min-width:761px){.program-card{grid-template-columns:minmax(0,42fr) minmax(0,58fr)}.ideas-grid{grid-template-columns:minmax(0,57fr) minmax(0,43fr)}}
 .way-description{display:block}.enquiry-form{display:grid;gap:12px;margin-bottom:14px}.enquiry-form label{display:grid;gap:5px;font-size:14px;font-weight:600}.enquiry-form input,.enquiry-form textarea{font:inherit;border:1px solid #ccc;border-radius:8px;padding:10px;width:100%}.enquiry-form [role=status]{font-size:14px}.enquiry-form button:disabled{opacity:.6;cursor:wait}.dialog{max-height:90vh;overflow:auto}.dialog>.contact-link{font-size:14px;text-decoration:underline}
+/* =====================================
+   GLOBAL STICKY HEADER
+===================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 9999;
+    background: #ffffff;
+
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+
+    transition:
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+/* Prevent section links from hiding behind header */
+
+html {
+    scroll-padding-top: 130px;
+}
+
+/* Mobile header */
+
+@media (max-width: 768px) {
+
+    .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 9999;
+    }
+
+    html {
+        scroll-padding-top: 90px;
+    }
+
+}

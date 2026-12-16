@@ -18,7 +18,7 @@ export default function Home() {
         <ActionButton type="button" className="btn" action="Enquire now">Enquire now</ActionButton>
     </div>
     <div className="hero-visual">
-        <img src={import.meta.env.BASE_URL + "assets/images/speaker.webp"} alt="Speaker holding a microphone" className="" />
+        <img src={import.meta.env.BASE_URL + "assets/images/speaker.png.png"} alt="Speaker holding a microphone" className="" />
     </div>
 </section>
 <Wordbar />
@@ -27,7 +27,8 @@ export default function Home() {
     <Link className="btn" to="/about">Think about it</Link>
     <h2>Punchline uses the craft of comedy to help people communicate, think and connect better. From workplace teams and college students to aspiring</h2>
     <div className="stats-row">
-        <button className="stat" style={{"--tilt": "7deg", "--size": "25%"}} aria-label="100 Live Show"><b>100</b>    
+        <button className="stat" style={{"--tilt": "7deg", "--size": "25%"}} aria-label="100 Live Show"><b>100</b> 
+        <span>Live show</span>   
         </button>
         <button className="stat" style={{"--tilt": "-3deg", "--size": "19%"}} aria-label="36 Hours"><b>36</b>
             <span>Hours</span>
@@ -44,7 +45,7 @@ export default function Home() {
     <div className="founder-card grid-paper">
         <img src={import.meta.env.BASE_URL + "assets/images/founder.webp"} alt="Founder portrait" className="" />
         <div className="founder-copy">
-            <h2>About <mark>me</mark><br />Praveen Kumar</h2>
+            <h2>About<br /><mark>Praveen Kumar</mark></h2>
             <p>Praveen Kumar helped pioneer Tamil stand-up. Through Punchline, he shares what comedy taught him about observation, storytelling and connecting with an audience.</p>
             <Link className="btn" to="/about#praveen">Meet Praveen</Link>
         </div>
@@ -53,7 +54,7 @@ export default function Home() {
 </section>
 <section className="closing">
     <div className="closing-paper">
-        <img src={import.meta.env.BASE_URL + "assets/images/trainer.webp"} alt="Illustration of a communication trainer" className="" />
+        <img src={import.meta.env.BASE_URL + "assets/images/trainer.png"} alt="Illustration of a communication trainer" className="" />
         <div className="closing-copy">
             <h2>Let’s <mark>make</mark><br />your message land.</h2>
             <p>Punchline uses the craft of comedy to help people communicate, think and connect better. From workplace teams and college students to aspiring performers and live audiences, we make learning more engaging and memorable.</p>

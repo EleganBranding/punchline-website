@@ -107,7 +107,7 @@ export default function About() {
                     <img
                         src={
                             import.meta.env.BASE_URL +
-                            'assets/images/about-hero.webp'
+                            'assets/images/about-hero1.png'
                         }
                         alt="Illustration of a trainer leading a team conversation"
                     />
@@ -152,9 +152,9 @@ export default function About() {
                     </h2>
 
                     <p>
-                        We want more people to feel confident
-                        sharing their ideas and connecting
-                        with the people listening.
+                        To make the world a more connected, creative and expressive place through the power of humour, communication and human connection.
+
+                        We envision a world where humour is more than entertainment where it inspires ideas, builds connections, transforms perspectives and creates meaningful experiences.
                     </p>
 
                 </div>
@@ -202,11 +202,9 @@ export default function About() {
                     </h2>
 
                     <p>
-                        We turn techniques from comedy into
-                        practical exercises in observation,
-                        storytelling and delivery, so people
-                        can use them at work, in class and
-                        on stage.
+                        To bring the art of humour and creative communication into everyday life, work and learning.
+
+                        Through innovative experiences, engaging programs and impactful storytelling, we aim to help individuals and organisations communicate better, think creatively, connect meaningfully and discover the power of laughter.
                     </p>
 
                 </div>
@@ -240,7 +238,7 @@ export default function About() {
                     audience into workshops and programmes.
                 </p>
 
-                <Link className="btn" to="/corporate">
+                <Link className="btn" to="/contact">
                     Work with Praveen
                 </Link>
 

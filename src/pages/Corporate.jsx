@@ -1,7 +1,8 @@
 import React from 'react';
 import { ActionButton, Wordbar } from '../components/Shared.jsx';
-import { ClosingPanel, FormatCards, SectionLink } from '../components/ProgrammeSections.jsx';
+import { ClosingPanel, FormatCards } from '../components/ProgrammeSections.jsx';
 import FourWays from '../components/FourWays.jsx';
+
 import WorkplaceCarousel from '../components/WorkplaceCarousel.jsx';
 
 const formats = [
@@ -41,11 +42,19 @@ export default function Corporate() {
           <p>Comedy-led communication training for workplace teams and leaders. Learn how to make presentations, updates and everyday conversations clearer, more engaging and easier to remember.</p>
           <div className="detail-actions">
             <ActionButton className="btn" action="Corporate enquiry">Enquire now</ActionButton>
-            <SectionLink id="workshop-formats">Explore formats</SectionLink>
+           <a
+              href={import.meta.env.BASE_URL + 'assets/pdf/Punchline_Flyer.pdf'}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn"
+          >
+              View PDF
+          </a>
+
           </div>
         </div>
         <div className="hero-visual">
-          <img src={import.meta.env.BASE_URL + 'assets/images/about-hero.webp'} alt="Illustration of a trainer leading a team conversation" />
+          <img src={import.meta.env.BASE_URL + 'assets/images/about-hero2.png'} alt="Illustration of a trainer leading a team conversation" />
         </div>
       </section>
       <Wordbar />

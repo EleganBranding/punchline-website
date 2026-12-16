@@ -1,10 +1,14 @@
 import React, { useState } from 'react';
 
 const milestones = [
-  ['Business', 'Praveen studied at BITS Pilani, earned an MBA and worked in corporate marketing before moving into comedy.', '#000', '#fff', '8deg'],
-  ['Stand-up', 'He went on to help pioneer Tamil stand-up, building his act around everyday observations and clean, family-friendly comedy.', '#ffe19a', '#550887', '-6deg'],
-  ['Specials', 'His solo specials include Family Man and Family Man Returns. He also appeared as a judge on Comicstaan.', '#afe6fa', '#080808', '7deg'],
-  ['Punchline', 'He now brings techniques from comedy into practical training for people who want to communicate more clearly and confidently.', '#feb60b', '#080808', '-5deg'],
+  ['2000', 'Praveen studied at BITS Pilani, earned an MBA and worked in corporate marketing before moving into comedy.', '#000', '#fff', '8deg'],
+  ['2005', 'He went on to help pioneer Tamil stand-up, building his act around everyday observations and clean, family-friendly comedy.', '#ffe19a', '#550887', '-6deg'],
+  ['2007', 'His solo specials include Family Man and Family Man Returns. He also appeared as a judge on Comicstaan.', '#afe6fa', '#080808', '7deg'],
+  ['2012', 'He now brings techniques from comedy into practical training for people who want to communicate more clearly and confidently.', '#feb60b', '#080808', '-5deg'],
+  ['2017', 'He went on to help pioneer Tamil stand-up, building his act around everyday observations and clean, family-friendly comedy.', '#ffe19a', '#550887', '-6deg'],
+  ['2021', 'Praveen studied at BITS Pilani, earned an MBA and worked in corporate marketing before moving into comedy.', '#000', '#fff', '8deg'],
+   ['2026', 'His solo specials include Family Man and Family Man Returns. He also appeared as a judge on Comicstaan.', '#afe6fa', '#080808', '7deg'],
+
 ];
 
 export default function Journey() {

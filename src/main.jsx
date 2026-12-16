@@ -11,6 +11,7 @@ import Contact from './pages/Contact.jsx';
 import './style.css';
 import './programme-details.css';
 import './updates.css';
+import Loader from './components/Loader.jsx';
 
 const pages = [
   ['/', 'Home', Home],
@@ -35,6 +36,7 @@ function App() {
 
   return (
     <ActionProvider>
+      <Loader/>
       <Header />
       <Routes>
         {pages.map(([path, , Page]) => <Route key={path} path={path} element={<Page />} />)}
