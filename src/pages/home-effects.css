@@ -73,28 +73,24 @@ mark {
 
 
 /* ================================
-   PROGRAMS SCROLL ANIMATION
+   PROGRAMS SECTION - NORMAL SCROLL
 ================================ */
 
 .home-page .programs-scroll {
     position: relative;
     width: 100%;
-    height: 400vh;
-    height: 400svh;
+    height: auto;
 }
 
 .home-page .programs-sticky {
-    position: sticky;
-    top: -166px;
+    position: relative;
+    top: auto;
     width: 100%;
-    height: 100vh;
-    height: 100svh;
-    display: grid;
-    align-items: center;
-    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    display: block;
 }
 
-/* Horizontal movement only */
+/* Folder track */
 
 .home-page .programs-scroll .folder-track {
     overflow-x: hidden;
@@ -126,7 +122,6 @@ mark {
         display: block;
     }
 }
-
 /* =====================================
    ABOUT PAGE - VISION & MISSION
 ===================================== */
@@ -334,4 +329,48 @@ mark {
         left:40px;
     }
 
+}
+
+/* Hero section two buttons */
+
+.home-page .hero-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.home-page .hero-buttons .btn {
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.home-page .hero-buttons .btn:hover {
+    background: #FEB60B;
+    color: #000;
+    transform: translateY(-4px);
+}
+
+/* Mobile responsive */
+
+@media (max-width: 767px) {
+    .home-page .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .home-page .hero-buttons .btn {
+        text-align: center;
+    }
+}
+
+/* number card font*/
+
+/* Fix 2,000+ number overflow */
+
+.home-page .stats-row .stat:nth-child(3) b {
+    font-size: clamp(28px, 5vw, 80px);
+    line-height: 1.1;
+    white-space: nowrap;
 }

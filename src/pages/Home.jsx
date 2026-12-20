@@ -10,12 +10,19 @@ export default function Home() {
 <section className="hero hero-home dots">
     <div className="hero-copy">
         <span className="eyebrow">THE ART BEHIND THE LAUGHS</span>
-        <h1>Corporate communication,<br />powered by the <mark>craft</mark><br />of comedy</h1>
-        <p>Punchline uses the craft of comedy to help people communicate, think and connect 
-            better. From workplace teams and college students to aspiring performers and live
-            audiences, we make learning more engaging and memorable.
-        </p>
-        <ActionButton type="button" className="btn" action="Enquire now">Enquire now</ActionButton>
+        <h1>Does your,<br />message <mark>land?</mark></h1>
+        <p>A project update, a first set, a room full of students: the test is the same. 
+            Are people with you? Punchline uses what stand-up teaches about attention, timing and storytelling to help people connect with a room.
+       </p>
+<div className="hero-buttons">
+    <Link to="/corporate" className="btn">
+        Explore Corporate Programmes
+    </Link>
+
+    <Link to="/academy" className="btn">
+        Explore Punchline Academy
+    </Link>
+</div>
     </div>
     <div className="hero-visual">
         <img src={import.meta.env.BASE_URL + "assets/images/speaker.png.png"} alt="Speaker holding a microphone" className="" />
@@ -26,27 +33,25 @@ export default function Home() {
 <section className="stats purple-dots">
     <Link className="btn" to="/about">Think about it</Link>
     <h2>Punchline uses the craft of comedy to help people communicate, think and connect better. From workplace teams and college students to aspiring</h2>
-    <div className="stats-row">
-        <button className="stat" style={{"--tilt": "7deg", "--size": "25%"}} aria-label="100 Live Show"><b>100</b> 
-        <span>Live show</span>   
-        </button>
-        <button className="stat" style={{"--tilt": "-3deg", "--size": "19%"}} aria-label="36 Hours"><b>36</b>
-            <span>Hours</span>
-        </button><
-            button className="stat" style={{"--tilt": "12deg", "--size": "13%"}} aria-label="9 Mentor"><b>9</b>
-            <span>Mentor</span>
+    <div className="stats-row">  
+            <button className="stat" style={{"--tilt": "4deg", "--size": "13%"}} aria-label="9 Years"><b>9</b>
+            <span>Years in corporate marketing </span>
             </button>
-            <button className="stat" style={{"--tilt": "4deg", "--size": "13%"}} aria-label="4 Years"><b>4</b>
-            <span>Years</span>
-            </button></div>
-        </section>
+            <button className="stat" style={{"--tilt": "12deg", "--size": "13%"}} aria-label="18 Year "><b>18</b>
+            <span>Years in professional comedy </span>
+            </button>
+            <button className="stat" style={{"--tilt": "7deg", "--size": "25%"}} aria-label="2,000 Live Show"><b>2,000+</b> 
+            <span>live performances worldwide</span>   
+            </button>
+    </div>
+</section>
 <Testimonials />
 <section className="founder-section">
     <div className="founder-card grid-paper">
         <img src={import.meta.env.BASE_URL + "assets/images/founder.webp"} alt="Founder portrait" className="" />
         <div className="founder-copy">
-            <h2>About<br /><mark>Praveen Kumar</mark></h2>
-            <p>Praveen Kumar helped pioneer Tamil stand-up. Through Punchline, he shares what comedy taught him about observation, storytelling and connecting with an audience.</p>
+            <h2>Meet<br /><mark>Praveen Kumar C</mark></h2>
+            <p>Praveen brings what he learned in corporate marketing and on the comedy stage to the conversations people have at work.</p>
             <Link className="btn" to="/about#praveen">Meet Praveen</Link>
         </div>
     </div>
@@ -56,11 +61,11 @@ export default function Home() {
     <div className="closing-paper">
         <img src={import.meta.env.BASE_URL + "assets/images/trainer.png"} alt="Illustration of a communication trainer" className="" />
         <div className="closing-copy">
-            <h2>Let’s <mark>make</mark><br />your message land.</h2>
-            <p>Punchline uses the craft of comedy to help people communicate, think and connect better. From workplace teams and college students to aspiring performers and live audiences, we make learning more engaging and memorable.</p>
+            <h2>What room are you <br/> <mark>walking into</mark><br />next?</h2>
+            <p>Tell us who will be there and what you want them to take away. We’ll help you choose where to start.</p>
             <div className="closing-actions">
-                <ActionButton type="button" className="btn" action="Enquire now">Enquire now</ActionButton>
-                <Link className="btn yellow" to="/contact">Contact us</Link>
+                <ActionButton type="button" className="btn" action="Get in touch">Get in touch</ActionButton>
+              
             </div>
         </div>
     </div>

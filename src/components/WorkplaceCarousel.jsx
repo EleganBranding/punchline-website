@@ -4,39 +4,39 @@ import './workplace-carousel.css';
 const slides = [
   {
     title: 'Observe',
-    description: 'Notice the words, reactions and everyday details that show you what matters to your audience.',
+    description: 'Notice what the room cares about and where people stop following.',
     image: 'comicstaan.webp',
     alt: 'Praveen listening during a group discussion',
   },
   {
     title: 'Find the Friction',
-    description: 'Spot the tension, contradiction or unanswered question that gives the audience a reason to listen.',
+    description: 'Identify the question, tension or mismatch worth addressing.',
     image: 'meeting.webp',
     alt: 'People sharing ideas around a table',
   },
   {
     title: 'Shift the perspective',
-    description: 'Look at a familiar situation from another point of view. Try describing the issue from your listener’s side.',
+    description: 'Look at the issue from the listener’s side.',
     image: 'thinker.webp',
     alt: 'Illustration of a person studying a lightbulb',
     illustration: true,
   },
   {
     title: 'Frame the idea',
-    description: 'Choose the angle that makes the point easiest to grasp. A comparison, contrast or short story can give the idea shape.',
+    description: 'Choose the angle or short story that makes the point easiest to grasp.',
     image: 'about-hero.webp',
     alt: 'Illustration of Praveen leading a team conversation',
     illustration: true,
   },
   {
     title: 'Express It',
-    description: 'Put the idea into plain, specific language and practise saying it aloud. Use timing and emphasis to guide the listener.',
+    description: 'Use plain words, good timing and humour only where it helps.',
     image: 'speaker.webp',
     alt: 'Praveen speaking into a microphone',
   },
   {
     title: 'Land the Message',
-    description: 'Bring the story back to the main point. Make it clear what you want the audience to remember or do next.',
+    description: 'Make it clear what you want people to remember, decide or do.',
     image: 'trainer.webp',
     alt: 'Illustration of a trainer beside a flip chart',
     illustration: true,
@@ -63,7 +63,7 @@ export default function WorkplaceCarousel() {
 
   return (
     <section className="corporate-ideas grid-paper workplace-carousel" id="workplace-communication" aria-labelledby="workplace-title">
-      <h2 id="workplace-title">Workplace <mark>communication</mark></h2>
+      <h2 id="workplace-title">How a message <mark>lands</mark></h2>
       <div className="workplace-layout" style={{ '--slide-entry': slide.direction > 0 ? '16px' : '-16px' }}>
         <div className="workplace-image" data-illustration={featured.illustration || undefined}>
           <img key={featured.image} src={imageBase + featured.image} alt={featured.alt} />

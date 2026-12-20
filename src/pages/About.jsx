@@ -79,17 +79,14 @@ export default function About() {
 
                     <h1>
                         Why Punchline<br />
-                        <mark className="hover-highlight">
-                            Exists.
+                        <mark >
+                            Exists
                         </mark>
                     </h1>
 
                     <p>
-                        We use the craft of comedy to help people
-                        communicate, think and connect better. We
-                        bring that approach to workplace training,
-                        college programmes, public workshops and
-                        live comedy.
+                        On stage, you find out quickly whether a room is with you. At work, people might nod politely and still leave with different versions of what you said. 
+                        Punchline brings the tools comedians use to notice that gap and close it into everyday communication.
                     </p>
 
                     <ActionButton
@@ -97,7 +94,7 @@ export default function About() {
                         className="btn"
                         action="Enquire now"
                     >
-                        Enquire now
+                        See how we work
                     </ActionButton>
 
                 </div>
@@ -152,9 +149,7 @@ export default function About() {
                     </h2>
 
                     <p>
-                        To make the world a more connected, creative and expressive place through the power of humour, communication and human connection.
-
-                        We envision a world where humour is more than entertainment where it inspires ideas, builds connections, transforms perspectives and creates meaningful experiences.
+                        More rooms where people feel heard, ideas are understood and a little humour makes it easier to connect.
                     </p>
 
                 </div>
@@ -202,9 +197,9 @@ export default function About() {
                     </h2>
 
                     <p>
-                        To bring the art of humour and creative communication into everyday life, work and learning.
-
-                        Through innovative experiences, engaging programs and impactful storytelling, we aim to help individuals and organisations communicate better, think creatively, connect meaningfully and discover the power of laughter.
+                        Teach people to notice what matters, find a fresh angle and say it in a way the room can follow. 
+                        We do that through workplace programmes, 
+                        stand-up training, campus conversations and live comedy.
                     </p>
 
                 </div>
@@ -218,28 +213,27 @@ export default function About() {
 
             <FounderPanel
                 id="praveen"
-                heading="Meet the founder"
             >
-
-                <p>
-                    Praveen Kumar is a pioneer of Tamil
-                    stand-up known for his clean, family-friendly
-                    comedy. He has created eight solo specials,
-                    including <em>Family Man</em> on Amazon
-                    Prime Video and <em>Family Man Returns</em>{' '}
-                    on YouTube, and appeared as a judge on{' '}
-                    <em>Comicstaan</em>.
+                <p className="founder-designation">
+                    <strong>Founder & CEO, Punchline</strong>
+                    <br />
+                    Stand-up comedian and mentor on Prime Video’s
+                    <br />
+                    <em>Comicstaan</em> (Tamil)
                 </p>
 
-                <p>
-                    With Punchline, he brings what he learned
-                    on stage about paying attention, finding
-                    a perspective and connecting with an
-                    audience into workshops and programmes.
+                <p className="founder-description">
+                    A BITS Pilani alumnus with an MBA and nine years in
+                    corporate marketing, Praveen went on to build a career in
+                    Tamil stand-up. Across 2,000+ live performances worldwide,
+                    he learned to spot when a story was losing people and find
+                    the detail that brought them back. He now helps teams and
+                    leaders apply that same skill to the conversations that
+                    matter at work.
                 </p>
 
                 <Link className="btn" to="/contact">
-                    Work with Praveen
+                    Work with Punchline
                 </Link>
 
             </FounderPanel>

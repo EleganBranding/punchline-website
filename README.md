@@ -1,45 +1,45 @@
-# Punchline Company - React + Node.js
+# Punchline website
 
-React 19, Vite, React Router, shared CSS and a native Node.js HTTP backend. Requires Node.js 20.19+ (22 LTS recommended).
+React 19, Vite 6, React Router and CSS. Use Node.js 22.12+ with npm.
+Open the extracted folder containing package.json in VS Code.
 
-## Run locally (VS Code)
+## Local preview
 
-Extract the ZIP, open the `punchline-react` folder in VS Code, and open a terminal.
-
-```sh
-npm install
-npm run dev
-```
-
-Open a second terminal in the same folder:
+Run these commands in the same terminal.
 
 ```sh
-npm run server
-```
-
-Open the URL printed by Vite (normally http://localhost:5173). Vite proxies /api to the backend at 127.0.0.1:3001. Use the Vite URL, not Live Server.
-
-## Production-style local run
-
-```sh
+npm ci
 npm run build
 npm start
 ```
 
-Open http://localhost:3001. Node serves the compiled React files and API. Set HOST and PORT environment variables for hosting (the development proxy targets port 3001).
+Open http://localhost:3001. To work with hot reload, run `npm run dev` in another terminal and open the Vite address. Vite forwards API requests to the Node server on port 3001.
 
-## File guide
+## GitHub Pages
 
-- `src/pages/Home.jsx`, `About.jsx`, `Corporate.jsx`: page layout.
-- `src/components/Shared.jsx`: shared navigation, footer, wordbar and enquiry dialog.
-- `src/components/Testimonials.jsx`, `Journey.jsx`, `FourWays.jsx`: React-driven interactions.
-- `src/style.css`: colors, typography, layout, responsive breakpoints and hover effects.
-- `public/assets/images/`: supplied/optimized website visuals.
-- `server/index.js`: Node server and enquiry API.
-- `POST /api/enquiries`: accepts JSON {name,email,message}; validates and saves to `server/data/enquiries.jsonl` (created after first submission). No automatic email sending or database is configured. `GET /api/health` returns status. Data is not publicly served.
+The repository root should contain package.json, index.html, src/, public/, server/ and the hidden .github/ directory. Merge the extracted contents into your punchline-website checkout without nesting another project folder. Keep your .git directory. Review the diff before pushing.
 
-## Remaining handoff
+The included .github/workflows/deploy.yml builds on pushes to main or manual dispatch. Select GitHub Actions as the Pages source in the repository settings. The base path in vite.config.js matches /punchline-website/. Change that path if you rename the repository.
 
-The existing XD recreation is preserved, including approximate fonts (Luckiest Guy and Montserrat from Google Fonts, with fallbacks), cropped missing illustrations, and placeholder copy. Campus, Academy, Live, separate Contact page, brochure, corporate video, social/WhatsApp links, final testimonials, and timeline content still require assets or specifications. Contact opens an added enquiry form. The local file-based backend is for development; before public launch configure secure hosting, HTTPS, rate limiting/spam protection, privacy notice and appropriate data storage/retention, plus email/database integration if required. No production deployment is included.
+To test the Pages build locally, run these commands and open the printed URL with /punchline-website/#/ at the end of the origin.
 
-Dependency installation was blocked in the creation environment, so the React build and browser rendering were not verified. The Node backend was smoke-tested independently.
+```sh
+npm run build -- --mode github
+npm run preview -- --mode github
+```
+
+GitHub Pages uses hash routing and opens enquiry drafts in the visitor's email app. Visitors must send the email themselves. The Contact page uses email drafts in every mode. For the original prototype behaviour, run `npm run build -- --mode prototype` followed by `npm run preview`. Prototype enquiry dialogs are demonstrations.
+
+## Editing guide
+
+- src/main.jsx defines the seven routes. Campus and Live share src/pages/ComingSoon.jsx.
+- src/pages/Academy.jsx contains workshop listings. Dates, times and venues await confirmation.
+- src/components/Shared.jsx contains navigation, footer, email address and enquiry dialogs. Social links, the brochure and corporate video are placeholders.
+- src/components/Programs.jsx, Testimonials.jsx and WorkplaceCarousel.jsx control the sliders. Testimonial videos are pending.
+- src/pages/Contact.jsx contains the phone number and contact form.
+- public/assets/images contains local images. Google Fonts loads online.
+- src/style.css, src/updates.css, src/programme-details.css and the component and page styles control layout.
+
+## Optional Node server
+
+The default build uses browser routing. The Node server serves dist and handles dialog submissions at POST /api/enquiries. It writes name, email and message to server/data/enquiries.jsonl locally. It does not send email. Keep enquiry records private and configure secure storage, retention and spam controls before using this endpoint publicly. GET /api/health checks the server. Rebuild in default mode before running npm start after a Pages build.

@@ -239,19 +239,13 @@ export default function FourWays() {
                         <div className="ci-copy">
 
                             <h3>
-                                Your team has ideas.
-                                <br />
-                                Are those ideas landing?
+                                The point may be clear to<br/> you. Is it clear to the room?
                             </h3>
 
                             <p>
-                                Punchline uses the craft of comedy
-                                to help people communicate, think
-                                and connect better. From workplace
-                                teams and college students to
-                                aspiring performers and live
-                                audiences, we make learning more
-                                engaging and memorable.
+                                People tune out before the point arrives. A complex idea gets buried in detail. 
+                                Or everyone follows the presentation and still leaves unsure what to do next. 
+                                Another slide rarely fixes that.
                             </p>
 
                         </div>

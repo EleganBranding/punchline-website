@@ -7,39 +7,43 @@ const programmes = [
   {
     tab: '01-Corporate',
     title: ['Punchline', 'Unlocked'],
-    description: 'Comedy-led communication workshops that help workplace teams make presentations, updates and everyday conversations land.',
+    description: 'Make your next presentation, team update or leadership message clear enough to act on.',
     image: 'comicstaan.webp',
     alt: 'Comedy workshop',
     color: '#AFE6FA',
     route: '/corporate',
+    buttonText: "Explore Corporate",
   },
   {
     tab: '02-Academy',
     title: ['Punchline', 'Academy'],
-    description: 'Find your comic voice, write original material and learn to deliver it through a one-day workshop or two-day stand-up masterclass.',
+    description: 'Turn everyday observations into original stand-up material. Write it, try it and find out what works in the room.',
     image: 'trainer.webp',
     alt: 'Illustration of a communication trainer',
     color: '#FEB60B',
     route: '/academy',
+    buttonText: "Explore Academy",
   },
   {
     tab: '03-Campus',
     title: ['Punchline', 'Campus'],
-    description: 'Help students find their voice, express ideas with confidence and connect with others through the craft of comedy.',
+    description: 'Help students express an idea clearly, tell a story in their own voice and connect with the people listening. ',
     image: 'meeting.webp',
     alt: 'A group exchanging ideas',
     color: '#FFE19A',
     route: '/campus',
+    buttonText: "Explore Campus",
   },
   {
     tab: '04-Live',
     title: ['Punchline', 'Live'],
-    description: 'Experience the power of laughter and connection through live comedy and engaging performances.',
+    description: 'Bring live stand-up to your event or talk to us about a show partnership.',
     image: 'speaker.webp',
     alt: 'Speaker holding a microphone',
     color: '#550887',
     text: '#FFFFFF',
     route: '/live',
+    buttonText: "Explore Live",
   },
 ];
 
@@ -131,16 +135,14 @@ export default function Programs() {
       handleScroll();
     }
 
-    window.addEventListener('scroll', handleScroll, {
-      passive: true,
-    });
+    
 
     window.addEventListener('resize', handleResize);
 
     updatePrograms();
 
     return () => {
-      window.removeEventListener('scroll', handleScroll);
+  
       window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(frame);
     };
@@ -203,7 +205,7 @@ export default function Programs() {
                   <p>{item.description}</p>
 
                   <Link className="btn" to={item.route}>
-                    Know more
+                    {item.buttonText}
                   </Link>
                 </div>
 

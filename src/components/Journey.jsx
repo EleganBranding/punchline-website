@@ -1,14 +1,10 @@
 import React, { useState } from 'react';
 
 const milestones = [
-  ['2000', 'Praveen studied at BITS Pilani, earned an MBA and worked in corporate marketing before moving into comedy.', '#000', '#fff', '8deg'],
-  ['2005', 'He went on to help pioneer Tamil stand-up, building his act around everyday observations and clean, family-friendly comedy.', '#ffe19a', '#550887', '-6deg'],
-  ['2007', 'His solo specials include Family Man and Family Man Returns. He also appeared as a judge on Comicstaan.', '#afe6fa', '#080808', '7deg'],
-  ['2012', 'He now brings techniques from comedy into practical training for people who want to communicate more clearly and confidently.', '#feb60b', '#080808', '-5deg'],
-  ['2017', 'He went on to help pioneer Tamil stand-up, building his act around everyday observations and clean, family-friendly comedy.', '#ffe19a', '#550887', '-6deg'],
-  ['2021', 'Praveen studied at BITS Pilani, earned an MBA and worked in corporate marketing before moving into comedy.', '#000', '#fff', '8deg'],
-   ['2026', 'His solo specials include Family Man and Family Man Returns. He also appeared as a judge on Comicstaan.', '#afe6fa', '#080808', '7deg'],
-
+  ['The corporate years', 'Nine years in marketing taught him what it takes to make an idea clear to people who weren’t in the room when it was conceived.', '#000', '#fff', '8deg'],
+  ['The stage', 'Tamil stand-up gave him a place to test ideas in real time. Timing, word choice and the way a story begins can change how a room responds.', '#ffe19a', '#550887', '-6deg'],
+  ['Punchline', 'He brought the two worlds together to help people write, deliver and refine messages for real audiences.', '#afe6fa', '#080808', '7deg'],
+  
 ];
 
 export default function Journey() {
@@ -26,7 +22,7 @@ export default function Journey() {
 
   return (
     <section className="journey grid-paper">
-      <h2>Praveen’s <mark>journey</mark><br />to Punchline</h2>
+      <h2>How Praveen <mark>got here</mark></h2>
       <article className="journey-card" id="journey-panel" role="tabpanel" aria-labelledby={'journey-tab-' + selected}>
         <img src={import.meta.env.BASE_URL + 'assets/images/founder.webp'} alt="" loading="lazy" />
         <div className="journey-copy"><p>{milestones[selected][1]}</p></div>
