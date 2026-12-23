@@ -25,7 +25,7 @@ export default function Home() {
 </div>
     </div>
     <div className="hero-visual">
-        <img src={import.meta.env.BASE_URL + "assets/images/speaker.png.png"} alt="Speaker holding a microphone" className="" />
+        <img src={import.meta.env.BASE_URL + "assets/images/speaker.png"} alt="Speaker holding a microphone" className="" />
     </div>
 </section>
 <Wordbar />
@@ -48,7 +48,7 @@ export default function Home() {
 <Testimonials />
 <section className="founder-section">
     <div className="founder-card grid-paper">
-        <img src={import.meta.env.BASE_URL + "assets/images/founder.webp"} alt="Founder portrait" className="" />
+        <img src={import.meta.env.BASE_URL + "assets/images/founder.png"} alt="Founder portrait" className="" />
         <div className="founder-copy">
             <h2>Meet<br /><mark>Praveen Kumar C</mark></h2>
             <p>Praveen brings what he learned in corporate marketing and on the comedy stage to the conversations people have at work.</p>

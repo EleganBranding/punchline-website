@@ -40,7 +40,7 @@ const steps = [
     {
         title: 'Perform',
         description: 'Try your material in front of a live audience in the two-day masterclass.',
-        image: 'trainer.webp',
+        image: 'trainer.png.webp',
     },
 ];
 
@@ -128,7 +128,14 @@ useEffect(() => {
           </div>
         </div>
         <div className="hero-visual academy-hero-visual">
-          <img src={import.meta.env.BASE_URL + 'assets/images/trainer.webp'} alt="Line illustration of Praveen leading a session" />
+          <img
+                src={import.meta.env.BASE_URL + 'assets/images/trainer.png.webp'}
+                alt="Line illustration of Praveen leading a session"
+                style={{
+                    transform: 'scale(1.25)',
+                    transformOrigin: 'center'
+                }}
+            />
         </div>
       </section>
       <Wordbar />

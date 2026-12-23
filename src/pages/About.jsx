@@ -162,7 +162,7 @@ export default function About() {
                     <img
                         src={
                             import.meta.env.BASE_URL +
-                            'assets/images/thinker.webp'
+                            'assets/images/thinker.png'
                         }
                         alt=""
                         loading="lazy"
@@ -178,7 +178,7 @@ export default function About() {
                     <img
                         src={
                             import.meta.env.BASE_URL +
-                            'assets/images/thinker.webp'
+                            'assets/images/thinker1.png'
                         }
                         alt=""
                         loading="lazy"

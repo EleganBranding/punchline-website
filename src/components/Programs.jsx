@@ -8,7 +8,7 @@ const programmes = [
     tab: '01-Corporate',
     title: ['Punchline', 'Unlocked'],
     description: 'Make your next presentation, team update or leadership message clear enough to act on.',
-    image: 'comicstaan.webp',
+    image: 'comicstaan.png',
     alt: 'Comedy workshop',
     color: '#AFE6FA',
     route: '/corporate',

@@ -88,7 +88,7 @@ export function FounderPanel({ id, heading, children }) {
   return (
     <section className="founder-section detail-founder" id={id}>
       <div className="founder-card grid-paper">
-        <img src={import.meta.env.BASE_URL + 'assets/images/founder.webp'} alt="Praveen Kumar" loading="lazy" />
+        <img src={import.meta.env.BASE_URL + 'assets/images/founder.png'} alt="Praveen Kumar" loading="lazy" />
         <div className="founder-copy">
           <h2>{heading}<br /><mark>Praveen</mark> Kumar C</h2>
           {children}
@@ -102,7 +102,7 @@ export function ClosingPanel({ id, lead, highlight, description, action, label }
   return (
     <section className="closing detail-closing" id={id}>
       <div className="closing-paper">
-        <img src={import.meta.env.BASE_URL + 'assets/images/trainer.webp'} alt="" loading="lazy" />
+        <img src={import.meta.env.BASE_URL + 'assets/images/trainer.png.webp'} alt="think like a comedian" loading="lazy" />
         <div className="closing-copy">
           <h2>{lead} <mark>{highlight}</mark></h2>
           <p>{description}</p>
