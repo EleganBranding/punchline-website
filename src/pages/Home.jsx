@@ -31,8 +31,9 @@ export default function Home() {
 <Wordbar />
 <Programs />
 <section className="stats purple-dots">
-    <Link className="btn" to="/about">Think about it</Link>
-    <h2>Punchline uses the craft of comedy to help people communicate, think and connect better. From workplace teams and college students to aspiring</h2>
+    {/*<Link className="btn" to="/about">Think about it</Link>*/}
+    <h1>From corporate marketing to the<mark>comedy stage</mark></h1>
+    <p>Before stand-up, Praveen Kumar C spent nine years in corporate marketing. Today, the founder of Punchline brings both worlds together: the discipline of making a business point and the instinct to know when a room is slipping away.</p>
     <div className="stats-row">  
             <button className="stat" style={{"--tilt": "4deg", "--size": "13%"}} aria-label="9 Years"><b>9</b>
             <span>Years in corporate marketing </span>

@@ -383,8 +383,9 @@ main {
     margin-bottom: 40px;
 }
 
-.stats h2 {
-    font-size: clamp(26px,3.25vw,49px);
+.stats p {
+    padding-top: 30px;
+    
     max-width: 1300px;
     margin: auto;
 }
