@@ -29,7 +29,7 @@ import Home from './pages/Home.jsx';
 import About from './pages/About.jsx';
 import Corporate from './pages/Corporate.jsx';
 import Academy from './pages/Academy.jsx';
-import Campus from './pages/Campus.jsx';
+import Campus from './pages/campus.jsx';
 import Live from './pages/Live.jsx';
 import Contact from './pages/Contact.jsx';
 

@@ -6,3 +6,10 @@ dist/
 *.log
 .DS_Store
 server/data/
+
+# Exclude ZIP files
+*.zip
+
+# Exclude private mail backend files for now
+/public/send-mail.php
+/public/PHPMailer/

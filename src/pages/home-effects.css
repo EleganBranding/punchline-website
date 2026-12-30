@@ -1,8 +1,3 @@
-/* Homepage-only effects. Keep the existing global stylesheet unchanged. */
-/* =====================================
-   HOME & ABOUT MARK HOVER EFFECT
-===================================== */
-
 /* =====================================
    GLOBAL MARK HOVER EFFECT
 ===================================== */
@@ -11,8 +6,9 @@ mark {
     display: inline-block;
     position: relative;
     transform-origin: center;
+
     transition:
-        transform 280ms cubic-bezier(.2,.8,.25,1.35),
+        transform 280ms cubic-bezier(.2, .8, .25, 1.35),
         box-shadow 280ms ease;
 }
 
@@ -20,11 +16,16 @@ mark {
 
     mark:hover {
         transform: rotate(0deg) scale(1.10);
-        box-shadow: 0 5px 0 rgba(85,8,135,.20);
+        box-shadow: 0 5px 0 rgba(85, 8, 135, .20);
         z-index: 2;
     }
 
 }
+
+
+/* =====================================
+   RUNNING MARQUEE
+===================================== */
 
 .wordbar {
     width: 100%;
@@ -45,9 +46,11 @@ mark {
     align-items: center;
     justify-content: space-around;
     flex-shrink: 0;
+
     min-width: 100vw;
     gap: 40px;
     padding-right: 40px;
+
     box-sizing: border-box;
 }
 
@@ -56,6 +59,7 @@ mark {
 }
 
 @keyframes marqueeMove {
+
     from {
         transform: translateX(0);
     }
@@ -63,18 +67,13 @@ mark {
     to {
         transform: translateX(-50%);
     }
-}
 
-@media (prefers-reduced-motion: reduce) {
-    .marquee-track {
-        animation: none;
-    }
 }
 
 
-/* ================================
-   PROGRAMS SECTION - NORMAL SCROLL
-================================ */
+/* =====================================
+   PROGRAMMES SECTION - NORMAL SCROLL
+===================================== */
 
 .home-page .programs-scroll {
     position: relative;
@@ -90,6 +89,7 @@ mark {
     display: block;
 }
 
+
 /* Folder track */
 
 .home-page .programs-scroll .folder-track {
@@ -101,6 +101,7 @@ mark {
     display: none;
 }
 
+
 /* Arrow controls */
 
 .home-page .step-arrow:disabled {
@@ -108,29 +109,132 @@ mark {
     cursor: default;
 }
 
-/* Responsive */
 
-@media (max-width: 767px), (max-height: 650px) {
+/* =====================================
+   ACADEMY PROGRAMME IMAGE ZOOM
+===================================== */
 
-    .home-page .programs-scroll {
-        height: auto;
-    }
+.folder-track article img.academy-zoom {
+    object-fit: cover;
+    object-position: center;
 
-    .home-page .programs-sticky {
-        position: relative;
-        height: auto;
-        display: block;
-    }
+    transform: scale(1.10);
+    transform-origin: center;
+
+    clip-path: inset(4.55% round 14px);
 }
+
+
 /* =====================================
    ABOUT PAGE - VISION & MISSION
 ===================================== */
 
-.vision-mission {
-    overflow: clip;
+.about-page .vision-mission {
+    overflow-x: clip;
+    overflow-y: visible;
 }
 
-/* Initial hidden state */
+
+/* =====================================
+   VISION & MISSION IMAGE CONTAINER
+===================================== */
+
+.about-page .vision-mission .vm-image {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 480px;
+
+    height: auto !important;
+    padding: 30px 0;
+
+    overflow: visible !important;
+    isolation: isolate;
+}
+
+
+/* =====================================
+   YELLOW BACKGROUND ALIGNMENT
+===================================== */
+
+.about-page .vision-mission .vm-image::before {
+    content: '';
+
+    position: absolute;
+
+    top: 50%;
+    bottom: auto;
+
+    width: 88%;
+    height: 65%;
+
+    background: #FEB60B;
+
+    transform: translateY(-35%);
+
+    z-index: -1;
+}
+
+
+/* Vision yellow background */
+
+.about-page .vision-mission .vm-vision-image::before {
+    left: auto;
+    right: 0;
+}
+
+
+/* Mission yellow background */
+
+.about-page .vision-mission .vm-mission-image::before {
+    left: 0;
+    right: auto;
+}
+
+
+/* =====================================
+   VISION & MISSION IMAGE SIZE
+   PREVENT CROPPING
+===================================== */
+
+.about-page .vision-mission .vm-image img {
+
+    position: relative !important;
+
+    display: block;
+
+    width: 82% !important;
+    max-width: 82% !important;
+
+    height: auto !important;
+    max-height: 440px !important;
+
+    object-fit: contain !important;
+    object-position: center;
+
+    transform: none !important;
+
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+
+    margin: 0 auto;
+
+    flex-shrink: 0;
+
+    z-index: 1;
+}
+
+
+/* =====================================
+   VISION & MISSION ANIMATION
+   INITIAL HIDDEN STATE
+===================================== */
 
 .vm-vision-copy h2,
 .vm-vision-copy p,
@@ -138,15 +242,20 @@ mark {
 .vm-mission-copy h2,
 .vm-mission-copy p,
 .vm-mission-image {
+
     opacity: 0;
+
     transition:
-        opacity 0.75s ease,
-        translate 0.85s cubic-bezier(.22, 1, .36, 1);
+        opacity 0.40s ease,
+        translate 0.30s cubic-bezier(.22, 1, .36, 1);
+
 }
 
+
 /* =====================================
-   OUR VISION
+   OUR VISION - INITIAL POSITION
 ===================================== */
+
 
 /* Heading from left */
 
@@ -154,51 +263,58 @@ mark {
     translate: -70px 0;
 }
 
+
 /* Description from bottom */
 
 .vm-vision-copy p {
     translate: 0 30px;
 }
 
-/* Thinker from right */
+
+/* Illustration from right */
 
 .vm-vision-image {
     translate: 90px 0;
 }
 
-/* Heading reveal */
+
+/* =====================================
+   OUR VISION - FORWARD ANIMATION
+===================================== */
 
 .vision-visible .vm-vision-copy h2 {
     opacity: 1;
     translate: 0 0;
+
     transition-delay: 0s;
 }
-
-/* Description reveal */
 
 .vision-visible .vm-vision-copy p {
     opacity: 1;
     translate: 0 0;
-    transition-delay: 0.2s;
-}
 
-/* Thinker reveal */
+    transition-delay: 0.10s;
+}
 
 .vision-visible .vm-vision-image {
     opacity: 1;
     translate: 0 0;
-    transition-delay: 0.4s;
+
+    transition-delay: 0.20s;
 }
 
+
 /* =====================================
-   OUR MISSION
+   OUR MISSION - INITIAL POSITION
 ===================================== */
 
-/* Thinker from left */
+
+/* Illustration from left */
 
 .vm-mission-image {
     translate: -90px 0;
 }
+
 
 /* Heading from right */
 
@@ -206,69 +322,39 @@ mark {
     translate: 70px 0;
 }
 
+
 /* Description from bottom */
 
 .vm-mission-copy p {
     translate: 0 30px;
 }
 
-/* Thinker reveal */
+
+/* =====================================
+   OUR MISSION - FORWARD ANIMATION
+===================================== */
 
 .mission-visible .vm-mission-image {
     opacity: 1;
     translate: 0 0;
+
     transition-delay: 0s;
 }
-
-/* Heading reveal */
 
 .mission-visible .vm-mission-copy h2 {
     opacity: 1;
     translate: 0 0;
-    transition-delay: 0.25s;
-}
 
-/* Description reveal */
+    transition-delay: 0.10s;
+}
 
 .mission-visible .vm-mission-copy p {
     opacity: 1;
     translate: 0 0;
-    transition-delay: 0.45s;
+
+    transition-delay: 0.20s;
 }
 
-/* =====================================
-   MOBILE ANIMATION
-===================================== */
-
-@media (max-width: 767px) {
-
-    .vm-vision-copy h2,
-    .vm-mission-copy h2,
-    .vm-vision-image,
-    .vm-mission-image {
-        translate: 0 35px;
-    }
-
-    .vision-visible .vm-vision-copy h2,
-    .vision-visible .vm-vision-image,
-    .mission-visible .vm-mission-copy h2,
-    .mission-visible .vm-mission-image {
-        translate: 0 0;
-    }
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-
-    .vision-mission .vm-copy h2,
-    .vision-mission .vm-copy p,
-    .vision-mission .vm-image {
-        opacity: 1;
-        translate: 0 0;
-        transition: none;
-    }
-}
 
 /* =====================================
    VISION REVERSE ANIMATION
@@ -279,11 +365,11 @@ mark {
 }
 
 .vision-mission:not(.vision-visible) .vm-vision-copy p {
-    transition-delay: 0.2s;
+    transition-delay: 0.10s;
 }
 
 .vision-mission:not(.vision-visible) .vm-vision-copy h2 {
-    transition-delay: 0.4s;
+    transition-delay: 0.20s;
 }
 
 
@@ -296,11 +382,11 @@ mark {
 }
 
 .vision-mission:not(.mission-visible) .vm-mission-copy h2 {
-    transition-delay: 0.2s;
+    transition-delay: 0.10s;
 }
 
 .vision-mission:not(.mission-visible) .vm-mission-image {
-    transition-delay: 0.4s;
+    transition-delay: 0.20s;
 }
 
 
@@ -321,22 +407,29 @@ mark {
 
     .about-page .hero-inner .hero-visual img {
         display: block;
+
         width: 115%;
         max-width: none;
         height: auto;
+
         position: relative;
+
         top: -30px;
-        left:40px;
+        left: 40px;
     }
 
 }
 
-/* Hero section two buttons */
+
+/* =====================================
+   HOME PAGE HERO BUTTONS
+===================================== */
 
 .home-page .hero-buttons {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
+
     gap: 14px;
     margin-top: 25px;
 }
@@ -349,12 +442,71 @@ mark {
 .home-page .hero-buttons .btn:hover {
     background: #FEB60B;
     color: #000;
+
     transform: translateY(-4px);
 }
 
-/* Mobile responsive */
+
+/* =====================================
+   STATISTICS NUMBER CARD
+   FIX 2,000+ NUMBER OVERFLOW
+===================================== */
+
+.home-page .stats-row .stat:nth-child(3) b {
+    font-size: clamp(28px, 5vw, 80px);
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+
+    .about-page .vision-mission .vm-image {
+        min-height: 360px;
+        padding: 20px 0;
+    }
+
+    .about-page .vision-mission .vm-image img {
+        width: 85% !important;
+        max-width: 85% !important;
+        max-height: 340px !important;
+    }
+
+}
+
+
+/* =====================================
+   RESPONSIVE PROGRAMMES SECTION
+===================================== */
+
+@media (max-width: 767px), (max-height: 650px) {
+
+    .home-page .programs-scroll {
+        height: auto;
+    }
+
+    .home-page .programs-sticky {
+        position: relative;
+        height: auto;
+        display: block;
+    }
+
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
 
 @media (max-width: 767px) {
+
+
+    /* Hero buttons */
+
     .home-page .hero-buttons {
         flex-direction: column;
         align-items: stretch;
@@ -363,14 +515,140 @@ mark {
     .home-page .hero-buttons .btn {
         text-align: center;
     }
+
+
+    /* Vision and Mission image container */
+
+    .about-page .vision-mission .vm-image {
+        min-height: 0;
+        height: auto !important;
+        padding: 25px 0;
+    }
+
+
+    /* Vision and Mission image size */
+
+    .about-page .vision-mission .vm-image img {
+        width: 90% !important;
+        max-width: 90% !important;
+        max-height: 320px !important;
+    }
+
+
+    /* Yellow background */
+
+    .about-page .vision-mission .vm-image::before {
+        width: 90%;
+        height: 65%;
+    }
+
+
+    /* Mobile animation */
+
+    .vm-vision-copy h2,
+    .vm-mission-copy h2,
+    .vm-vision-image,
+    .vm-mission-image {
+        translate: 0 35px;
+    }
+
+    .vision-visible .vm-vision-copy h2,
+    .vision-visible .vm-vision-image,
+    .mission-visible .vm-mission-copy h2,
+    .mission-visible .vm-mission-image {
+        translate: 0 0;
+    }
+
 }
 
-/* number card font*/
 
-/* Fix 2,000+ number overflow */
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+===================================== */
 
-.home-page .stats-row .stat:nth-child(3) b {
-    font-size: clamp(28px, 5vw, 80px);
-    line-height: 1.1;
-    white-space: nowrap;
+@media (prefers-reduced-motion: reduce) {
+
+    .marquee-track {
+        animation: none;
+    }
+
+    .vision-mission .vm-copy h2,
+    .vision-mission .vm-copy p,
+    .vision-mission .vm-image {
+        opacity: 1;
+        translate: 0 0;
+        transition: none;
+    }
+
+    mark,
+    .home-page .hero-buttons .btn {
+        transition: none;
+    }
+
+}
+
+/* =====================================
+   MISSION YELLOW BACKGROUND FIX
+===================================== */
+
+.about-page .vision-mission .vm-mission-image::before {
+    top: 50%;
+    bottom: auto;
+
+    left: 0;
+    right: auto;
+
+    width: 88%;
+    height: 68%;
+
+    background: #FEB60B;
+
+    transform: translateY(-40%);
+}
+
+
+
+/* Home hero image - left facing */
+
+.home-page .hero-home .hero-visual .hero-speaker-flip {
+    scale: -1 1;
+}
+
+
+
+/* =====================================
+   ABOUT PAGE - JOURNEY IMAGE ALIGNMENT
+===================================== */
+
+/* JOURNEY IMAGE - LEFT ALIGNMENT */
+
+.journey-card img {
+    position: relative !important;
+    left: -18px !important;
+}
+
+/* Home closing section - Mobile only */
+
+@media (max-width: 760px) {
+
+    .home-page .closing-paper > img {
+        transform: none !important;
+        transform-origin: center bottom;
+    }
+
+    .home-page .closing-copy {
+        text-align: center;
+    }
+
+    .home-page .closing-actions {
+        justify-content: center;
+    }
+
+}
+@media (max-width: 760px) {
+
+    .home-page .closing-paper > img {
+        transform: translateY(10px) !important;
+    }
+
 }

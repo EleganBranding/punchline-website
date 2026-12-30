@@ -32,16 +32,19 @@ import React, { useState, useRef } from 'react';
 
 const people = [
     {
-        name: 'Raj',
-        video: 'v1.mp4'
+        name: 'Karthik',
+        designation: 'Junior Developer',
+        video: 'karthik.mp4'
     },
     {
-        name: 'Sathish',
-        video: 'sathish.mp4'
+        name: 'Avinash',
+        designation: 'Co-Founder,\n Veract Consultancy',
+        video: 'avinash.mp4'
     },
     {
-        name: 'Paul',
-        video: 'paul.mp4'
+        name: 'Sivasankar',
+        designation: 'Front End Developer',
+        video: 'sivasankar.mp4'
     }
 ];
 
@@ -120,8 +123,14 @@ export default function Testimonials() {
 
                             </div>
 
-                            <figcaption className="display">
-                                {person.name}
+                            <figcaption className="testimonial-person">
+                                <span className="display">
+                                    {person.name}
+                                </span>
+
+                                <span className="testimonial-designation">
+                                    {person.designation}
+                                </span>
                             </figcaption>
 
                         </figure>

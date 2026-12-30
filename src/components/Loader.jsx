@@ -18,7 +18,7 @@ export default function Loader() {
 
         const timer = setTimeout(() => {
             finishLoader();
-        }, 4000);
+        }, 3500);
 
         return () => {
             clearTimeout(timer);
@@ -31,7 +31,7 @@ export default function Loader() {
 
         const timer = setTimeout(() => {
             setVisible(false);
-        }, 500);
+        }, 300);
 
         return () => clearTimeout(timer);
     }, [fadeOut]);

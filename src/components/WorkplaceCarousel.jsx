@@ -5,42 +5,36 @@ const slides = [
   {
     title: 'Observe',
     description: 'Notice what the room cares about and where people stop following.',
-    image: 'observe.png',
+    image: 'observe.webp',
     alt: 'Praveen listening during a group discussion',
   },
   {
     title: 'Find the Friction',
     description: 'Identify the question, tension or mismatch worth addressing.',
-    image: 'find the friction.png',
+    image: 'find the friction.webp',
     alt: 'People sharing ideas around a table',
   },
   {
     title: 'Shift the perspective',
     description: 'Look at the issue from the listener’s side.',
-    image: 'shift the perspective.png',
+    image: 'shift the perspective.webp',
     alt: 'Illustration of a person studying a lightbulb',
     illustration: true,
   },
   {
     title: 'Frame the idea',
     description: 'Choose the angle or short story that makes the point easiest to grasp.',
-    image: 'frame the idea.png',
+    image: 'frame the idea.webp',
     alt: 'Illustration of Praveen leading a team conversation',
     illustration: true,
   },
   {
     title: 'Express It',
     description: 'Use plain words, good timing and humour only where it helps.',
-    image: 'express it.png',
+    image: 'express it.webp',
     alt: 'Praveen speaking into a microphone',
   },
-  {
-    title: 'Land the Message',
-    description: 'Make it clear what you want people to remember, decide or do.',
-    image: 'land the message.png',
-    alt: 'Illustration of a trainer beside a flip chart',
-    illustration: true,
-  },
+ 
 ];
 
 const imageBase = import.meta.env.BASE_URL + 'assets/images/';

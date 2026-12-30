@@ -8,7 +8,7 @@ const programmes = [
     tab: '01-Corporate',
     title: ['Punchline', 'Unlocked'],
     description: 'Make your next presentation, team update or leadership message clear enough to act on.',
-    image: 'comicstaan.png',
+    image: 'corporate.webp',
     alt: 'Comedy workshop',
     color: '#AFE6FA',
     route: '/corporate',
@@ -18,7 +18,7 @@ const programmes = [
     tab: '02-Academy',
     title: ['Punchline', 'Academy'],
     description: 'Turn everyday observations into original stand-up material. Write it, try it and find out what works in the room.',
-    image: 'trainer.webp',
+    image: 'academy.webp',
     alt: 'Illustration of a communication trainer',
     color: '#FEB60B',
     route: '/academy',
@@ -28,7 +28,7 @@ const programmes = [
     tab: '03-Campus',
     title: ['Punchline', 'Campus'],
     description: 'Help students express an idea clearly, tell a story in their own voice and connect with the people listening. ',
-    image: 'meeting.webp',
+    image: 'campus-session.webp',
     alt: 'A group exchanging ideas',
     color: '#FFE19A',
     route: '/campus',
@@ -38,7 +38,7 @@ const programmes = [
     tab: '04-Live',
     title: ['Punchline', 'Live'],
     description: 'Bring live stand-up to your event or talk to us about a show partnership.',
-    image: 'speaker.webp',
+    image: 'Live.webp',
     alt: 'Speaker holding a microphone',
     color: '#550887',
     text: '#FFFFFF',
@@ -211,10 +211,12 @@ export default function Programs() {
 
                 <img
                   className={
-                    ['/academy', '/live'].includes(item.route)
-                      ? 'folder-art'
-                      : ''
-                  }
+                        item.route === '/academy'
+                            ? 'folder-art academy-zoom'
+                            : item.route === '/live'
+                                ? 'folder-art'
+                                : ''
+                    }
                   src={
                     import.meta.env.BASE_URL +
                     'assets/images/' +

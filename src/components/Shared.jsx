@@ -1,3 +1,4 @@
+
 import React, {
     createContext,
     useContext,
@@ -12,6 +13,14 @@ import {
     useLocation
 } from 'react-router-dom';
 
+import {
+    FaInstagram,
+    FaFacebookF,
+    FaLinkedin,
+    FaEnvelope,
+    FaPhoneAlt
+} from 'react-icons/fa';
+
 
 /* =================================
    GLOBAL SETTINGS
@@ -19,7 +28,26 @@ import {
 
 const ActionContext = createContext(() => {});
 
-export const email = 'punchlinecompanypvtltd@gmail.com';
+export const email = 'contact@punchlinecompany.com';
+
+export const phone = '+917845884779';
+
+export const academyInstagram =
+    'https://www.instagram.com/punchlineacademy/';
+
+export const unlockedInstagram =
+    'https://www.instagram.com/punchlineunlocked/';
+
+export const academyFacebook =
+    'https://www.facebook.com/profile.php?id=61598201251351';
+
+export const unlockedFacebook =
+    'https://www.facebook.com/profile.php?id=61598135764175';
+
+export const linkedin =
+    'https://www.linkedin.com/company/punchlinecompany/';
+
+export const instagram = academyInstagram;
 
 const links = [
     ['/', 'Home'],
@@ -40,6 +68,7 @@ export function ActionButton({
     children,
     ...props
 }) {
+
     const open = useContext(ActionContext);
 
     return (
@@ -59,7 +88,9 @@ export function ActionButton({
 ================================= */
 
 function Navigation() {
+
     return links.map(([to, label]) => (
+
         <NavLink
             key={to}
             to={to}
@@ -67,6 +98,7 @@ function Navigation() {
         >
             {label}
         </NavLink>
+
     ));
 }
 
@@ -78,27 +110,33 @@ function Navigation() {
 export function Header() {
 
     const [open, setOpen] = useState(false);
+
     const location = useLocation();
 
     useEffect(() => {
+
         setOpen(false);
+
     }, [location.pathname]);
 
     return (
+
         <header className="site-header">
 
             <Link
                 to="/"
                 aria-label="Punchline Home"
             >
+
                 <img
                     src={
                         import.meta.env.BASE_URL +
-                        "assets/images/logo.webp"
+                        'assets/images/logo.webp'
                     }
                     alt="Punchline Company - The Art Behind The Laughs"
                     className="logo"
                 />
+
             </Link>
 
             <nav
@@ -106,7 +144,9 @@ export function Header() {
                 className={'nav' + (open ? ' open' : '')}
                 aria-label="Main navigation"
             >
+
                 <Navigation />
+
             </nav>
 
             <Link
@@ -128,6 +168,7 @@ export function Header() {
             </button>
 
         </header>
+
     );
 }
 
@@ -141,6 +182,7 @@ export function Footer() {
     const { pathname } = useLocation();
 
     return (
+
         <footer
             className={
                 'site-footer' +
@@ -154,16 +196,20 @@ export function Footer() {
             }
         >
 
+            {/* Brand */}
+
             <div className="footer-brand">
 
                 <Link to="/">
+
                     <img
                         src={
                             import.meta.env.BASE_URL +
-                            "assets/images/logo.webp"
+                            'assets/images/logo.webp'
                         }
                         alt="Punchline Company"
                     />
+
                 </Link>
 
                 <p>
@@ -172,46 +218,140 @@ export function Footer() {
 
                 <a
                     className="contact-link"
-                    href={'mailto:' + email}
+                    href={`mailto:${email}`}
                 >
                     {email}
                 </a>
 
             </div>
 
+
+            {/* Explore */}
+
             <div>
+
                 <h3>Explore</h3>
 
                 <Navigation />
+
             </div>
 
-            <div>
+
+            {/* Connect */}
+
+            <div className="footer-connect">
 
                 <h3>Connect</h3>
 
-                <Link to="/contact">
-                    Contact
-                </Link>
+                {/* Contact Icons */}
 
-                <a href={'mailto:' + email}>
-                    Email
-                </a>
+                <div className="footer-contact-icons">
 
-                <ActionButton action="Instagram">
-                    Instagram
-                </ActionButton>
+                    <a
+                        href={`tel:${phone}`}
+                        aria-label="Phone"
+                        title="Phone"
+                    >
+                        <FaPhoneAlt />
+                    </a>
 
-                <ActionButton action="LinkedIn">
-                    LinkedIn
-                </ActionButton>
+                    <a
+                        href={`mailto:${email}`}
+                        aria-label="Email"
+                        title="Email"
+                    >
+                        <FaEnvelope />
+                    </a>
+
+                    <a
+                        href={linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="LinkedIn"
+                        title="LinkedIn"
+                    >
+                        <FaLinkedin />
+                    </a>
+
+                </div>
+
+
+                {/* Punchline Academy */}
+
+                <div className="footer-social-row">
+
+                    <span>Punchline Academy</span>
+
+                    <div className="footer-social-icons">
+
+                        <a
+                            href={academyInstagram}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Academy Instagram"
+                            title="Academy Instagram"
+                        >
+                            <FaInstagram />
+                        </a>
+
+                        <a
+                            href={academyFacebook}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Academy Facebook"
+                            title="Academy Facebook"
+                        >
+                            <FaFacebookF />
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                {/* Punchline Unlocked */}
+
+                <div className="footer-social-row">
+
+                    <span>Punchline Unlocked</span>
+
+                    <div className="footer-social-icons">
+
+                        <a
+                            href={unlockedInstagram}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Unlocked Instagram"
+                            title="Unlocked Instagram"
+                        >
+                            <FaInstagram />
+                        </a>
+
+                        <a
+                            href={unlockedFacebook}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Unlocked Facebook"
+                            title="Unlocked Facebook"
+                        >
+                            <FaFacebookF />
+                        </a>
+
+                    </div>
+
+                </div>
 
             </div>
+
+
+            {/* Copyright */}
 
             <p className="copyright">
                 © 2026 Punchline Company. All rights reserved.
             </p>
 
         </footer>
+
     );
 }
 
@@ -230,6 +370,7 @@ export function Wordbar() {
     ];
 
     return (
+
         <section className="wordbar">
 
             <div className="marquee-track">
@@ -265,6 +406,7 @@ export function Wordbar() {
             </div>
 
         </section>
+
     );
 }
 
@@ -282,10 +424,10 @@ const messages = {
         'The corporate brochure PDF has not been supplied yet.',
 
     Instagram:
-        'The official profile URL has not been supplied yet.',
+        'Visit our official Instagram profile.',
 
     LinkedIn:
-        'The official profile URL has not been supplied yet.'
+        'Visit our official LinkedIn profile.'
 
 };
 
@@ -298,9 +440,11 @@ const messages = {
 export function ActionProvider({ children }) {
 
     const [action, setAction] = useState(null);
+
     const dialog = useRef(null);
 
     const [status, setStatus] = useState('');
+
     const [busy, setBusy] = useState(false);
 
 
@@ -312,8 +456,10 @@ export function ActionProvider({ children }) {
 
             setStatus('');
 
-            if (!dialog.current.open) {
+            if (dialog.current && !dialog.current.open) {
+
                 dialog.current.showModal();
+
             }
 
         }
@@ -325,7 +471,12 @@ export function ActionProvider({ children }) {
 
     const close = () => {
 
-        dialog.current.close();
+        if (dialog.current?.open) {
+
+            dialog.current.close();
+
+        }
+
         setAction(null);
 
     };
@@ -352,6 +503,7 @@ export function ActionProvider({ children }) {
         e.preventDefault();
 
         setBusy(true);
+
         setStatus('');
 
         const form = e.currentTarget;
@@ -377,12 +529,13 @@ export function ActionProvider({ children }) {
                 new FormData(form)
             );
 
-            if (topic) {
+            payload.message =
+                'Enquiry for: ' + payload.programme +
+                '\n\n' +
+                (topic ? topic + '\n\n' : '') +
+                payload.message;
 
-                payload.message =
-                    topic + '\n\n' + payload.message;
-
-            }
+            delete payload.programme;
 
 
             /* GitHub Pages email enquiry */
@@ -480,9 +633,13 @@ export function ActionProvider({ children }) {
                 aria-labelledby="dialog-title"
                 onClose={() => setAction(null)}
                 onClick={e => {
+
                     if (e.target === dialog.current) {
+
                         close();
+
                     }
+
                 }}
             >
 
@@ -561,17 +718,59 @@ export function ActionProvider({ children }) {
                             </label>
 
                             <label>
+    Enquiry for
 
-                                Message
+    <select name="programme" required defaultValue="">
 
-                                <textarea
-                                    name="message"
-                                    required
-                                    maxLength={3000}
-                                    rows={4}
-                                />
+        <option value="" disabled>
+            Select a programme
+        </option>
 
-                            </label>
+        <optgroup label="Punchline Academy">
+
+            <option value="One-day workshop">
+                One-day workshop
+            </option>
+
+            <option value="Two-day masterclass">
+                Two-day masterclass
+            </option>
+
+        </optgroup>
+
+        <optgroup label="Punchline Unlocked">
+
+            <option value="Discuss a corporate workshop">
+                Discuss a corporate workshop
+            </option>
+
+            <option value="60-minute interactive session">
+                60-minute interactive session
+            </option>
+
+            <option value="Half-day interactive workshop">
+                Half-day interactive workshop
+            </option>
+
+        </optgroup>
+
+        <option value="General enquiry">
+            General enquiry
+        </option>
+
+    </select>
+</label>
+
+<label>
+    Message
+
+    <textarea
+        name="message"
+        required
+        maxLength={3000}
+        rows={4}
+    />
+</label>
 
                             <button
                                 className="btn"

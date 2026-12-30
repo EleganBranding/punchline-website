@@ -89,13 +89,13 @@ export default function About() {
                         Punchline brings the tools comedians use to notice that gap and close it into everyday communication.
                     </p>
 
-                    <ActionButton
+                    {/*<ActionButton
                         type="button"
                         className="btn"
                         action="Enquire now"
                     >
                         See how we work
-                    </ActionButton>
+                    </ActionButton>*/}
 
                 </div>
 
@@ -104,7 +104,7 @@ export default function About() {
                     <img
                         src={
                             import.meta.env.BASE_URL +
-                            'assets/images/about-hero1.png'
+                            'assets/images/about-hero1.webp'
                         }
                         alt="Illustration of a trainer leading a team conversation"
                     />
@@ -162,7 +162,7 @@ export default function About() {
                     <img
                         src={
                             import.meta.env.BASE_URL +
-                            'assets/images/thinker.png'
+                            'assets/images/thinker.webp'
                         }
                         alt=""
                         loading="lazy"
@@ -178,7 +178,7 @@ export default function About() {
                     <img
                         src={
                             import.meta.env.BASE_URL +
-                            'assets/images/thinker1.png'
+                            'assets/images/thinker1.webp'
                         }
                         alt=""
                         loading="lazy"
@@ -232,9 +232,14 @@ export default function About() {
                     matter at work.
                 </p>
 
-                <Link className="btn" to="/contact">
-                    Work with Punchline
-                </Link>
+                <a
+                    className="btn"
+                    href="https://www.comedianpraveen.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Know more about Praveen Kumar
+                </a>
 
             </FounderPanel>
 

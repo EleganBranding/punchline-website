@@ -154,3 +154,31 @@
   aspect-ratio: 1.65;
   font-size: clamp(15px, 2vw, 24px);
 }
+
+
+/* Academy hero heading alignment */
+
+@media (min-width: 1200px) {
+
+    .academy-page .hero-inner {
+        grid-template-columns: minmax(0, 60%) minmax(0, 40%);
+    }
+
+    .academy-page .hero-copy {
+        position: relative;
+        z-index: 2;
+    }
+
+    .academy-heading span {
+        white-space: nowrap;
+    }
+}
+
+/* Mobile responsive */
+
+@media (max-width: 1199px) {
+
+    .academy-heading span {
+        white-space: normal;
+    }
+}

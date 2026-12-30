@@ -1924,3 +1924,653 @@ html {
 .video-stories .story.centre video {
     pointer-events: auto;
 }
+
+
+/* =====================================
+   FOOTER SOCIAL MEDIA ICONS
+===================================== */
+
+.site-footer .footer-connect .footer-social-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #FFFFFF;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.25s ease;
+}
+
+.site-footer .footer-social-link svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    color: #FFFFFF;
+    transition: transform 0.25s ease,
+                color 0.25s ease;
+}
+
+/* Hover effect */
+
+.site-footer .footer-social-link:hover {
+    color: #FEB60B;
+}
+
+.site-footer .footer-social-link:hover svg {
+    color: #FEB60B;
+    transform: scale(1.15);
+}
+
+
+
+
+/* =====================================
+   FINAL COMPACT FOOTER FIX
+===================================== */
+
+.site-footer {
+    display: grid !important;
+
+    grid-template-columns:
+        minmax(0, 1.5fr)
+        minmax(0, 0.65fr)
+        minmax(0, 1fr) !important;
+
+    align-items: start !important;
+
+    gap: 40px !important;
+
+    padding: 35px var(--gutter) 20px !important;
+
+    height: auto !important;
+    min-height: 0 !important;
+}
+
+
+/* Homepage overlap */
+
+.site-footer.home-footer {
+    padding-top: 110px !important;
+}
+
+
+/* Brand */
+
+.site-footer .footer-brand img {
+    width: 180px;
+    margin-bottom: 16px;
+}
+
+.site-footer .footer-brand p,
+.site-footer .footer-brand .contact-link {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+
+/* Section headings */
+
+.site-footer h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+
+/* Explore navigation */
+
+.site-footer > div:nth-child(2) a {
+    font-size: 18px;
+    line-height: 1.5;
+    padding: 2px 0;
+}
+
+
+/* Connect column */
+
+.site-footer .footer-connect {
+    width: 100% !important;
+    max-width: 340px !important;
+    min-width: 0;
+}
+
+
+/* Phone, Email and LinkedIn */
+
+.site-footer .footer-contact-icons {
+    display: flex !important;
+    flex-direction: row !important;
+
+    align-items: center !important;
+    justify-content: flex-start !important;
+
+    gap: 20px !important;
+
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid #ffffff30;
+}
+
+
+/* Academy and Unlocked rows */
+
+.site-footer .footer-social-row {
+    display: flex !important;
+    flex-direction: row !important;
+
+    align-items: center !important;
+    justify-content: space-between !important;
+
+    gap: 12px !important;
+    margin-bottom: 10px;
+}
+
+
+/* Brand names */
+
+.site-footer .footer-social-row span {
+    font-size: 16px !important;
+    font-weight: 500;
+    line-height: 1.4;
+
+    color: #ffffff;
+}
+
+
+/* Instagram and Facebook */
+
+.site-footer .footer-social-icons {
+    display: flex !important;
+    flex-direction: row !important;
+
+    align-items: center !important;
+
+    gap: 14px !important;
+
+    flex-shrink: 0;
+}
+
+
+/* All social links */
+
+.site-footer .footer-contact-icons a,
+.site-footer .footer-social-icons a {
+    display: inline-flex !important;
+
+    align-items: center !important;
+    justify-content: center !important;
+
+    width: 26px;
+    height: 26px;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    color: #ffffff;
+    background: transparent;
+
+    border: none;
+    text-decoration: none !important;
+
+    transition:
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+/* Icon sizes */
+
+.site-footer .footer-contact-icons svg {
+    width: 21px !important;
+    height: 21px !important;
+}
+
+.site-footer .footer-social-icons svg {
+    width: 18px !important;
+    height: 18px !important;
+}
+
+
+/* Hover effect */
+
+.site-footer .footer-contact-icons a:hover,
+.site-footer .footer-social-icons a:hover {
+    color: #FEB60B !important;
+
+    transform: translateY(-3px);
+}
+
+
+/* Copyright */
+
+.site-footer .copyright {
+    grid-column: 1 / -1;
+
+    border-top: 1px solid #ffffff25;
+
+    padding-top: 16px;
+    margin-top: 0;
+
+    font-size: 12px;
+    text-align: center;
+}
+
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 1000px) {
+
+    .site-footer {
+        grid-template-columns:
+            minmax(0, 1fr)
+            110px
+            250px !important;
+
+        gap: 20px !important;
+    }
+
+    .site-footer .footer-social-row span {
+        font-size: 12px !important;
+    }
+
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 760px) {
+
+    .site-footer {
+        grid-template-columns:
+            minmax(0, 0.7fr)
+            minmax(0, 1.3fr) !important;
+
+        padding: 30px 24px 18px !important;
+
+        gap: 24px !important;
+    }
+
+    .site-footer.home-footer {
+        padding-top: 70px !important;
+    }
+
+    .site-footer .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .site-footer .footer-brand img {
+        width: 150px;
+    }
+
+    .site-footer h3 {
+        font-size: 20px;
+    }
+
+    .site-footer .footer-social-row {
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+    }
+
+    .site-footer .footer-social-row span {
+        font-size: 12px !important;
+    }
+
+    .site-footer .footer-contact-icons {
+        gap: 12px !important;
+    }
+
+    .site-footer .footer-social-icons {
+        gap: 10px !important;
+    }
+
+}
+
+
+
+
+/* =====================================
+   CAMPUS & LIVE - UNDER CONSTRUCTION
+===================================== */
+
+main.campus-construction {
+    display: grid !important;
+
+    grid-template-columns:
+        minmax(0, 55%)
+        minmax(0, 45%) !important;
+
+    align-items: center !important;
+
+    width: 100%;
+    max-width: 1600px;
+
+    min-height: 580px;
+
+    margin: 0 auto;
+    padding: 0 5% !important;
+
+    box-sizing: border-box;
+
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* LEFT SIDE CONTENT */
+
+.campus-construction-copy {
+    display: block !important;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 40px 0 !important;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* UNDER CONSTRUCTION HEADING */
+
+.campus-construction-copy h1 {
+    font-family: 'Luckiest Guy', cursive;
+
+    font-size: clamp(42px, 5.6vw, 90px) !important;
+
+    font-weight: 400;
+    line-height: 1.25 !important;
+
+    color: #080808;
+
+    margin: 0 0 35px !important;
+}
+
+
+/* YELLOW HIGHLIGHT */
+
+.campus-construction-copy h1 mark {
+    display: inline-block;
+
+    background: #FEB60B;
+    color: #080808;
+
+    border: 3px solid #550887;
+    border-radius: 10px;
+
+    padding: 10px 14px 0;
+
+    transform: rotate(-3deg);
+
+    white-space: nowrap;
+    box-shadow: none;
+}
+
+
+/* DESCRIPTION */
+
+.campus-construction-copy p {
+    font-family: 'Montserrat', sans-serif;
+
+    font-size: clamp(18px, 2vw, 32px) !important;
+
+    font-weight: 600;
+    line-height: 1.45 !important;
+
+    margin: 0 !important;
+
+    color: #080808;
+}
+
+
+/* RIGHT SIDE IMAGE CONTAINER */
+
+.campus-construction-image {
+    display: flex !important;
+
+    justify-content: center !important;
+    align-items: flex-end !important;
+
+    align-self: end;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 580px;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    position: relative;
+}
+
+
+/* PRAVEEN IMAGE */
+
+.campus-construction-image img {
+    display: block !important;
+
+    width: 100% !important;
+    max-width: 100% !important;
+
+    height: 100% !important;
+    max-height: 580px !important;
+
+    object-fit: contain !important;
+    object-position: center bottom !important;
+
+    position: relative !important;
+
+    inset: auto !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    transform: none !important;
+}
+
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 1024px) {
+
+    main.campus-construction {
+        min-height: 460px;
+    }
+
+    .campus-construction-copy h1 {
+        font-size: clamp(32px, 5.4vw, 60px) !important;
+    }
+
+    .campus-construction-image {
+        height: 460px;
+    }
+
+    .campus-construction-image img {
+        max-height: 460px !important;
+    }
+
+}
+
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 760px) {
+
+    main.campus-construction {
+        grid-template-columns: 1fr !important;
+
+        min-height: auto;
+
+        padding: 0 24px !important;
+
+        text-align: center;
+    }
+
+    .campus-construction-copy {
+        padding: 45px 0 25px !important;
+    }
+
+    .campus-construction-copy h1 {
+        font-size: clamp(28px, 8vw, 58px) !important;
+
+        margin-bottom: 25px !important;
+    }
+
+    .campus-construction-copy h1 mark {
+        padding: 6px 8px 0;
+        border-width: 2px;
+    }
+
+    .campus-construction-copy p {
+        font-size: 16px !important;
+    }
+
+    .campus-construction-image {
+        height: 350px;
+    }
+
+    .campus-construction-image img {
+        max-height: 350px !important;
+    }
+
+}
+
+/* =====================================
+   CAMPUS & LIVE - FONT SIZE AND MARK HOVER
+===================================== */
+
+/* Match the global heading size */
+
+.campus-construction-copy h1 {
+    font-family: var(--heading);
+    font-size: clamp(35px, 4.2vw, 65px) !important;
+    font-weight: 400;
+    line-height: 1.13 !important;
+}
+
+/* Match the global paragraph size */
+
+.campus-construction-copy p {
+    font-family: var(--body);
+    font-size: clamp(14px, 1.45vw, 19px) !important;
+    font-weight: 500;
+    line-height: 1.45 !important;
+}
+
+/* Yellow highlighted text */
+
+.campus-construction-copy h1 mark {
+    display: inline-block;
+    background: var(--yellow);
+    border: 2px solid var(--purple);
+    border-radius: 8px;
+    padding: .04em .12em 0;
+    color: var(--ink);
+    font-size: inherit;
+    transform: rotate(-3deg);
+    line-height: 1.06;
+    white-space: normal;
+    transition: transform 0.3s ease;
+}
+
+/* Mark hover animation */
+
+@media (hover: hover) and
+       (prefers-reduced-motion: no-preference) {
+
+    .campus-construction-copy h1 mark:hover {
+        transform: rotate(0deg) scale(1.05);
+    }
+}
+
+/* TESTIMONIAL NAME AND DESIGNATION */
+
+.video-stories .testimonial-person {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 5px;
+}
+
+.video-stories .testimonial-designation {
+    font-family: var(--body);
+    font-size: clamp(12px, 1.1vw, 16px);
+    font-weight: 500;
+    line-height: 1.4;
+    text-transform: none;
+    color: #040404;
+    white-space: pre-line;
+}
+
+/* Enquiry form dropdown */
+
+.enquiry-form select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    font: inherit;
+    font-size: 14px;
+    color: #080808;
+    background: #ffffff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.enquiry-form select:focus {
+    outline: 2px solid #FEB60B;
+    outline-offset: 1px;
+}
+
+.enquiry-form select optgroup {
+    font-weight: 700;
+}
+
+.enquiry-form select option {
+    font-weight: 500;
+}
+
+/* Popup responsive height */
+
+.dialog {
+    max-height: 90dvh;
+    overflow-y: auto;
+}
+
+.enquiry-form {
+    gap: 10px;
+}
+
+.enquiry-form textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+
+/* Prevent automatic website dark mode */
+
+:root {
+    color-scheme: only light !important;
+}
+
+html,
+body {
+    background-color: #ffffff;
+    color: #080808;
+}
+
+

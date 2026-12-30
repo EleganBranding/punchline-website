@@ -7,7 +7,7 @@ const milestones = [
         '#000',
         '#fff',
         '8deg',
-        'trainer.png'
+        '2008.webp'
     ],
     [
         '2009',
@@ -15,7 +15,7 @@ const milestones = [
         '#ffe19a',
         '#550887',
         '-6deg',
-        '2009.jpg'
+        '2009.webp'
     ],
     [
         '2010',
@@ -23,63 +23,34 @@ const milestones = [
         '#afe6fa',
         '#080808',
         '7deg',
-        '2010.jpg'
+        '2010.webp'
     ],
-    [
-        '2011',
-        'Started performing at India’s first comedy club, The Comedy Store in Mumbai, and became a regular at open mics in Bangalore, with support from Sanjay Manaktala and Sundeep Rao.',
-        '#000',
-        '#fff',
-        '8deg',
-        '2011.jpg'
-    ],
+    
     [
         '2012',
         'Became a regular performer at The Comedy Store, Mumbai. Started performing corporate shows and was listed among India’s top 10 stand-up comedians by The Times of India.',
         '#ffe19a',
         '#550887',
         '-6deg',
-        '2012.jpg'
+        '2012.webp'
     ],
-    [
-        '2013',
-        'Started performing more corporate shows and working on his first special. Performed across major Indian cities, including Delhi, Gurgaon, Mumbai, Goa, Pune, Jaipur, Hyderabad, Cochin, Bangalore, Chennai, Mysore, Coimbatore and Vizag.',
-        '#afe6fa',
-        '#080808',
-        '7deg',
-        '2013.jpg'
-    ],
-    [
-        '2014',
-        'A defining year in his career. Performed his first special, “The Tickle Minded”, and quit his corporate job to pursue stand-up comedy full-time.',
-        '#000',
-        '#fff',
-        '8deg',
-        '2014.jpg'
-    ],
+    
     [
         '2015',
         'Released his second special, “Kancheepuram to Koramangala”, and performed extensively across Bangalore and Chennai.',
         '#ffe19a',
         '#550887',
         '-6deg',
-        '2015.jpg'
+        '2015.webp'
     ],
-    [
-        '2016',
-        'Started touring extensively with his third special, “Orthodoxically Me”, and began being managed by Evam Standup Tamasha.',
-        '#afe6fa',
-        '#080808',
-        '7deg',
-        '2016.jpg'
-    ],
+    
     [
         '2017',
         'Started performing in Tamil and wrote the world’s first Tamil stand-up comedy special, “36 Vayathinile”. Created “Acadummy Awards”, a mock Kollywood awards show, and travelled to the UK for a tour with Alexander Babu.',
         '#000',
         '#fff',
         '8deg',
-        '2017.jpg'
+        '2017.webp'
     ],
     [
         '2018',
@@ -87,7 +58,7 @@ const milestones = [
         '#ffe19a',
         '#550887',
         '-6deg',
-        '2018.jpg'
+        '2018.webp'
     ],
     [
         '2019',
@@ -95,63 +66,25 @@ const milestones = [
         '#afe6fa',
         '#080808',
         '7deg',
-        '2019.jpg'
+        '2019.webp'
     ],
-    [
-        '2020',
-        'Performed the second edition of “Acadummy Awards”. Wrote his sixth special, “Kancheepuram Maapla”, and adapted to performing primarily online.',
-        '#000',
-        '#fff',
-        '8deg',
-        '2020.jpg'
-    ],
-    [
-        '2021',
-        'Performed “Kancheepuram Maapla” online and in select cities with alternate seating arrangements. Continued delivering corporate shows through virtual platforms.',
-        '#ffe19a',
-        '#550887',
-        '-6deg',
-        '2021.jpg'
-    ],
-    [
-        '2022',
-        'Wrote and performed his seventh special, “Family Man Returns”, beginning an extensive two-year tour.',
-        '#afe6fa',
-        '#080808',
-        '7deg',
-        '2022.jpg'
-    ],
+    
     [
         '2023',
         'Continued the “Family Man Returns” tour, expanding to cities such as Karur, Salem, Erode and Trichy, and countries including Germany, Netherlands, Ireland, Bahrain, Kuwait and Canada.',
         '#000',
         '#fff',
         '8deg',
-        '2023.jpg'
+        '2023.webp'
     ],
-    [
-        '2024',
-        'Wrote and began touring with his eighth special, “8”. The two-year tour included two USA tours with the same show.',
-        '#ffe19a',
-        '#550887',
-        '-6deg',
-        '2024.jpg'
-    ],
-    [
-        '2025',
-        'Continued touring with “8”, expanding his European performances to Belgium and France, alongside Germany and the Netherlands.',
-        '#afe6fa',
-        '#080808',
-        '7deg',
-        '2025.jpg'
-    ],
+    
     [
         '2026',
         'Wrote and began touring with his ninth special, “Naanum Foodie Dhaan”. Completed 18 years in stand-up comedy and decided to give back to the art form by establishing Punchline Company Pvt Ltd to teach comedy.',
         '#000',
         '#fff',
         '8deg',
-        '2026.jpg'
+        '2026.webp'
     ],
 ];
 

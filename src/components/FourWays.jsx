@@ -261,19 +261,30 @@ export default function FourWays() {
                     ref={playerRef}
                 >
 
-                    <video
-                        ref={videoRef}
-                        src={
-                            import.meta.env.BASE_URL +
-                            'assets/videos/corporate.mp4'
-                        }
-                        playsInline
-                        preload="metadata"
-                        controls={playing}
-                        onPlay={() => setPlaying(true)}
-                        onEnded={() => setPlaying(false)}
-                        aria-label="Punchline corporate video"
-                    />
+                    
+    <video
+    ref={videoRef}
+    src={
+        import.meta.env.BASE_URL +
+        'assets/videos/Punchline_Dec 2026_website Landscape.mp4'
+    }
+    autoPlay
+    muted
+    playsInline
+    preload="auto"
+    controls
+    onPlay={() => setPlaying(true)}
+    onEnded={() => setPlaying(false)}
+    style={{
+        display: 'block',
+        opacity: 1,
+        visibility: 'visible',
+        width: '100%',
+        height: '100%',
+        objectFit: 'contain'
+    }}
+    aria-label="Punchline corporate video"
+/>
 
                     {/* CUSTOM PLAY BUTTON */}
 

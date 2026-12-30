@@ -30,17 +30,17 @@ const steps = [
     {
         title: 'Create',
         description: 'Turn an observation into material in your own words.',
-        image: 'thinker.webp',
+        image: 'thinker(1).webp',
     },
     {
         title: 'Practise',
         description: 'Say it out loud, get feedback and adjust the words and timing.',
-        image: 'paper-plane.webp',
+        image: 'practise.webp',
     },
     {
         title: 'Perform',
         description: 'Try your material in front of a live audience in the two-day masterclass.',
-        image: 'trainer.png.webp',
+        image: 'perform.webp',
     },
 ];
 
@@ -53,7 +53,7 @@ const [scheduleError, setScheduleError] = useState(false);
 useEffect(() => {
 
     const sheetURL =
-        'https://docs.google.com/spreadsheets/d/e/2PACX-1vSmCS3IrSNHRBWYq6H-zwWyaN96n_9SfSiY6XaPb40gsimrrBNOG_Jy79HihBdVWp115F_OsGuoVdUc/pub?gid=0&single=true&output=csv';
+        'https://docs.google.com/spreadsheets/d/e/2PACX-1vSr9yAL-Rry4Ye7mVaKYsydQ2IoJeeDfRTuW9fXx05IXqozJO3TTaLCdEEEsv_BDfhBiMQGAVMiJckP/pub?gid=0&single=true&output=csv';
 
     async function fetchClasses() {
 
@@ -116,26 +116,32 @@ useEffect(() => {
 }, []);
     
   return (
-    <main>
+    <main className="academy-page">
       <section className="hero hero-inner dots">
         <div className="hero-copy">
           <span className="eyebrow">PUNCHLINE ACADEMY</span>
-          <h1>Find your <mark>comic voice.</mark></h1>
+          <h1 className="academy-heading">
+    <span>Learn Standup Comedy</span>
+    <br />
+    <span>Find your <mark>comic voice.</mark></span>
+</h1>
           <p>The story that always makes your friends laugh might be the start of a set. Learn to spot the funny in everyday life, write original material and try it out loud. First-timers are welcome.</p>
           <div className="detail-actions">
             <SectionLink id="academy-programmes">Explore programmes </SectionLink>
-            <SectionLink id="upcoming">Ask about upcoming batches</SectionLink>
+            <SectionLink id="upcoming">Upcoming batches</SectionLink>
           </div>
         </div>
         <div className="hero-visual academy-hero-visual">
-          <img
-                src={import.meta.env.BASE_URL + 'assets/images/trainer.png.webp'}
-                alt="Line illustration of Praveen leading a session"
+          <div className="hero-visual academy-hero-visual">
+            <img
+                src={import.meta.env.BASE_URL + 'assets/images/academy home.webp'}
+                alt="Praveen Kumar"
                 style={{
-                    transform: 'scale(1.25)',
+                    transform: 'translate(45px, 60px) scale(1.65)',
                     transformOrigin: 'center'
                 }}
             />
+        </div>
         </div>
       </section>
       <Wordbar />

@@ -52,7 +52,7 @@ const formats = [
             'Leaders, sales and client-facing teams, and specialists who pitch ideas or explain complex work.',
 
         takeaway:
-            'A real business presentation you’ve delivered, received feedback on and refined.',
+            'The ability to use humour and stand-up comedy techniques to communicate better, engage audiences, build connections, and make every message memorable.',
 
         label: 'Ask about the Masterclass'
     },
@@ -88,19 +88,19 @@ export default function Corporate() {
           <p>Comedy-led communication training for workplace teams and leaders. Make the next brief easier to act on, the next presentation easier to follow, and the next leadership message harder to forget.</p>
           <div className="detail-actions">
             <ActionButton className="btn" action="Corporate enquiry">Discuss a corporate programme</ActionButton>
-           <a
+           {/*<a
               href={import.meta.env.BASE_URL + 'assets/pdf/Punchline_Flyer.pdf'}
               target="_blank"
               rel="noopener noreferrer"
               className="btn"
           >
               View programme brochure
-          </a>
+          </a>*/}
 
           </div>
         </div>
         <div className="hero-visual">
-          <img src={import.meta.env.BASE_URL + 'assets/images/about-hero2.png'} alt="Illustration of a trainer leading a team conversation" />
+          <img src={import.meta.env.BASE_URL + 'assets/images/about-hero2.webp'} alt="Illustration of a trainer leading a team conversation" />
         </div>
       </section>
       <Wordbar />
